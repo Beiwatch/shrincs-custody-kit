@@ -9,6 +9,9 @@ everyday custody operations into executable scenarios. Each one checks whether t
 counter-handling patterns a signer might follow keep the stateful path safe, and shows
 what happens when they don't.
 
+**For custodians and auditors:** [CHECKLIST.md](CHECKLIST.md) is a yes/no custody readiness
+checklist that maps each control to the spec lines and the kit scenario that tests it.
+
 Plain Python 3, standard library only. Nothing to install.
 
 ```sh
@@ -127,9 +130,10 @@ What `bdk-dev` does well, from reading the code at the same commit:
 | `common.py` | Shared helpers |
 | `s1_backup_restore.py` … `s7_failover_exhaustion.py` | The seven scenarios; each lists its attack, pass condition and spec lines in its header |
 | `run_all.py` | Runs everything and writes `results.json` |
+| `CHECKLIST.md` | Custody readiness checklist: 15 yes/no controls with spec lines, kit scenarios and review records |
 
-Spec line numbers refer to `SHRINCS.md` at `SHRINCS/shrincs-bip` `4a01ad55`. The cited
-lines are at the same numbers in `aba7b302`.
+Spec line numbers refer to `SHRINCS.md` at `SHRINCS/shrincs-bip` `aba7b302` (review pin
+PIN-R4-bip-src). The cited lines are at the same numbers in the earlier `4a01ad55`.
 
 ## License
 
