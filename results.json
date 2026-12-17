@@ -51,7 +51,7 @@
   },
   "PASS_spec_signer": true,
   "FAIL_naive": true,
-  "seconds": 2.5
+  "seconds": 2.4
  },
  "s2_failover": {
   "cases": {
@@ -463,6 +463,115 @@
    }
   },
   "RACE_REPRODUCED": true,
-  "seconds": 4.9
+  "seconds": 4.8
+ },
+ "s7_failover_exhaustion": {
+  "tree": "UXMSS depth 3 (4 stateful leaves), all used by the primary",
+  "cases": {
+   "counter past end | synchronous": {
+    "primary_followed_rules": true,
+    "standby_stateful": 0,
+    "standby_stateless": 5,
+    "reused_leaves": 0,
+    "standby_signed_statefully_after_primary_exhausted": false
+   },
+   "counter past end | 1 behind": {
+    "primary_followed_rules": true,
+    "standby_stateful": 1,
+    "standby_stateless": 4,
+    "reused_leaves": 1,
+    "standby_signed_statefully_after_primary_exhausted": true
+   },
+   "counter past end | 2 behind": {
+    "primary_followed_rules": true,
+    "standby_stateful": 2,
+    "standby_stateless": 3,
+    "reused_leaves": 2,
+    "standby_signed_statefully_after_primary_exhausted": true
+   },
+   "counter past end | 4 behind": {
+    "primary_followed_rules": true,
+    "standby_stateful": 4,
+    "standby_stateless": 1,
+    "reused_leaves": 4,
+    "standby_signed_statefully_after_primary_exhausted": true
+   },
+   "counter past end | counter replicated, mark lost": {
+    "primary_followed_rules": true,
+    "standby_stateful": 0,
+    "standby_stateless": 5,
+    "reused_leaves": 0,
+    "standby_signed_statefully_after_primary_exhausted": false
+   },
+   "separate flag | synchronous": {
+    "primary_followed_rules": true,
+    "standby_stateful": 0,
+    "standby_stateless": 5,
+    "reused_leaves": 0,
+    "standby_signed_statefully_after_primary_exhausted": false
+   },
+   "separate flag | 1 behind": {
+    "primary_followed_rules": true,
+    "standby_stateful": 1,
+    "standby_stateless": 4,
+    "reused_leaves": 1,
+    "standby_signed_statefully_after_primary_exhausted": true
+   },
+   "separate flag | 2 behind": {
+    "primary_followed_rules": true,
+    "standby_stateful": 2,
+    "standby_stateless": 3,
+    "reused_leaves": 2,
+    "standby_signed_statefully_after_primary_exhausted": true
+   },
+   "separate flag | 4 behind": {
+    "primary_followed_rules": true,
+    "standby_stateful": 4,
+    "standby_stateless": 1,
+    "reused_leaves": 4,
+    "standby_signed_statefully_after_primary_exhausted": true
+   },
+   "separate flag | counter replicated, mark lost": {
+    "primary_followed_rules": true,
+    "standby_stateful": 1,
+    "standby_stateless": 4,
+    "reused_leaves": 1,
+    "standby_signed_statefully_after_primary_exhausted": true
+   },
+   "BXMSS-64 u64 counter past end | synchronous": {
+    "primary_followed_rules": false,
+    "standby_stateful": 5,
+    "standby_stateless": 0,
+    "reused_leaves": 1,
+    "standby_signed_statefully_after_primary_exhausted": true
+   },
+   "BXMSS-64 u64 counter past end | counter replicated, mark lost": {
+    "primary_followed_rules": false,
+    "standby_stateful": 5,
+    "standby_stateless": 0,
+    "reused_leaves": 1,
+    "standby_signed_statefully_after_primary_exhausted": true
+   },
+   "BXMSS-64 u64 separate flag | synchronous": {
+    "primary_followed_rules": true,
+    "standby_stateful": 0,
+    "standby_stateless": 5,
+    "reused_leaves": 0,
+    "standby_signed_statefully_after_primary_exhausted": false
+   },
+   "BXMSS-64 u64 separate flag | counter replicated, mark lost": {
+    "primary_followed_rules": true,
+    "standby_stateful": 1,
+    "standby_stateless": 4,
+    "reused_leaves": 1,
+    "standby_signed_statefully_after_primary_exhausted": true
+   }
+  },
+  "PASS_synchronous_any_encoding": true,
+  "FAIL_lagging_standby": true,
+  "FAIL_flag_lost": true,
+  "PASS_counter_past_end_mark_cannot_be_lost": true,
+  "FAIL_u64_counter_past_end_wraps": true,
+  "seconds": 0.0
  }
 }

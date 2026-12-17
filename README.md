@@ -12,7 +12,7 @@ what happens when they don't.
 Plain Python 3, standard library only. Nothing to install.
 
 ```sh
-python3 -I run_all.py           # all six scenarios, about 10 seconds
+python3 -I run_all.py           # all seven scenarios, about 10 seconds
 python3 -I run_all.py --quick   # skip the real forgery search in scenario 1
 ```
 
@@ -41,7 +41,7 @@ The full output is written to `results.json`. Temporary state files are created 
     wallet code itself is not executed.
 - **Results are for the stated commits only.** Later versions may differ.
 
-## The six scenarios
+## The seven scenarios
 
 | # | Scenario | What goes wrong in a naive signer | What passes |
 |---|---|---|---|
@@ -51,6 +51,7 @@ The full output is written to `results.json`. Temporary state files are created 
 | 4 | **One key in two branches of a script tree.** | A counter kept per branch or per descriptor reuses a key, because the branches sign different messages. | One counter per public key, with the signed message committing to its branch. |
 | 5 | **A high-volume signer reaches the end of its budget.** | A 64-bit counter that wraps at the largest tree size goes back to a key it has already used. | Record "exhausted" before using the last counter, then sign only on the stateless path. |
 | 6 | **Race in `bdk-dev`'s file state store** between `reserve` (which takes a lock) and `mark_exhausted` (which doesn't, and shares the same temp file). | The emergency "stop stateful signing" mark can be silently undone. After a state rollback, that lets one-time keys keep being reused. | A known issue, already on file; see below. |
+| 7 | **The key runs out during a failover.** The primary uses every stateful leaf and records "exhausted" before its last signature, then fails over to a standby. | A standby that is behind signs again on leaves the primary already used, one for each signature it is behind. If exhaustion is stored as a separate flag that doesn't reach the standby, the last leaf is signed twice. | The exhausted state is replicated synchronously before any further signing. Storing exhaustion as "counter past the end" means the mark always travels with the counter, except at the 64-bit limit. |
 
 ## Results
 
@@ -75,6 +76,11 @@ Run on the code in this repository.
 | S6: all 2,002 orderings, counter 7 | 802 safe; **464 lose the mark silently**; 400 report an error; 336 fail closed (corrupt state file) |
 | S6: all 2,002 orderings, counter 12345 | 802 safe; **600 lose the mark silently**; 600 report an error |
 | S6: after rolling the state back to counter 3 (counters 0-9 already used), then 5 more signatures | no race: at most 1 key reused; race: 6 keys reused in 480 orderings (80 of them silent) |
+| S7: synchronous standby (either way of storing exhaustion) | 0 leaves reused; all 5 standby signatures stateless |
+| S7: standby 1, 2 or 4 signatures behind | exactly 1, 2 or 4 leaves reused, then stateless |
+| S7: counter replicated but the separate "exhausted" flag lost | 1 leaf (the last) reused |
+| S7: exhaustion stored as "counter past the end", flag-loss case | 0 reused: the mark is the counter itself |
+| S7: balanced depth 64 with a 64-bit counter stored as "past the end" | the counter wraps to 0 on the primary itself, so leaf 0 is reused even with synchronous replication; a separate flag is needed there |
 
 Stateful signature budgets go fast at custody volumes. At 10,000 signatures a day, a
 2^16-leaf tree lasts about 6.6 days and a 2^20-leaf tree about 105 days. The stateless
@@ -119,7 +125,7 @@ What `bdk-dev` does well, from reading the code at the same commit:
 | `shrincs_model.py` | Structural model of the stateful path, plus exact forgery-odds counting |
 | `signers.py` | Model signers (naive and spec-following) with state saved to disk |
 | `common.py` | Shared helpers |
-| `s1_backup_restore.py` … `s6_bdk_mark_exhausted_race.py` | The six scenarios; each lists its attack, pass condition and spec lines in its header |
+| `s1_backup_restore.py` … `s7_failover_exhaustion.py` | The seven scenarios; each lists its attack, pass condition and spec lines in its header |
 | `run_all.py` | Runs everything and writes `results.json` |
 
 Spec line numbers refer to `SHRINCS.md` at `SHRINCS/shrincs-bip` `4a01ad55`. The cited
