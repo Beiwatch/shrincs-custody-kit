@@ -1,0 +1,468 @@
+{
+ "s1_backup_restore": {
+  "naive_1_restore": {
+   "kinds": [
+    "stateful",
+    "stateful"
+   ],
+   "reused_leaves": [
+    [
+     1,
+     245
+    ]
+   ],
+   "forgery": {
+    "signatures_on_leaf": 2,
+    "per_try": 4.537670754896566e-12,
+    "expected_tries": 220377381704.23837
+   }
+  },
+  "naive_3_restores": {
+   "signatures_on_leaf": 4,
+   "per_try": 3.74237036921172e-07,
+   "expected_tries": 2672103.242979226,
+   "demo_tries": 132113,
+   "forged_message": "tx: pay attacker#2",
+   "forgery_verifies": true,
+   "forged_message_was_signed": false
+  },
+  "spec_signer": {
+   "kinds": [
+    "stateful",
+    "stateless-refused",
+    "stateless-refused",
+    "stateless-refused"
+   ],
+   "reused_leaves": []
+  },
+  "distribution_k2": {
+   "k": 2,
+   "trials": 200,
+   "min": -52.9567832873045,
+   "median": -38.89068678619207,
+   "max": -26.057554919331483
+  },
+  "distribution_k3": {
+   "k": 3,
+   "trials": 200,
+   "min": -33.14178121977955,
+   "median": -24.98715367718069,
+   "max": -16.478701465024844
+  },
+  "PASS_spec_signer": true,
+  "FAIL_naive": true,
+  "seconds": 2.5
+ },
+ "s2_failover": {
+  "cases": {
+   "persist-first | crash@persist | lag=0": 0,
+   "persist-first | crash@persist | lag=1": 0,
+   "persist-first | crash@persist | lag=2": 1,
+   "persist-first | crash@sign | lag=0": 0,
+   "persist-first | crash@sign | lag=1": 0,
+   "persist-first | crash@sign | lag=2": 1,
+   "persist-first | crash@release | lag=0": 0,
+   "persist-first | crash@release | lag=1": 0,
+   "persist-first | crash@release | lag=2": 1,
+   "persist-first | crash@None | lag=0": 0,
+   "persist-first | crash@None | lag=1": 1,
+   "persist-first | crash@None | lag=2": 1,
+   "sign-persist-release | crash@persist | lag=0": 0,
+   "sign-persist-release | crash@persist | lag=1": 0,
+   "sign-persist-release | crash@persist | lag=2": 1,
+   "sign-persist-release | crash@sign | lag=0": 0,
+   "sign-persist-release | crash@sign | lag=1": 0,
+   "sign-persist-release | crash@sign | lag=2": 1,
+   "sign-persist-release | crash@release | lag=0": 0,
+   "sign-persist-release | crash@release | lag=1": 0,
+   "sign-persist-release | crash@release | lag=2": 1,
+   "sign-persist-release | crash@None | lag=0": 0,
+   "sign-persist-release | crash@None | lag=1": 1,
+   "sign-persist-release | crash@None | lag=2": 1,
+   "release-then-persist | crash@persist | lag=0": 1,
+   "release-then-persist | crash@persist | lag=1": 1,
+   "release-then-persist | crash@persist | lag=2": 1,
+   "release-then-persist | crash@sign | lag=0": 0,
+   "release-then-persist | crash@sign | lag=1": 0,
+   "release-then-persist | crash@sign | lag=2": 1,
+   "release-then-persist | crash@release | lag=0": 0,
+   "release-then-persist | crash@release | lag=1": 0,
+   "release-then-persist | crash@release | lag=2": 1,
+   "release-then-persist | crash@None | lag=0": 0,
+   "release-then-persist | crash@None | lag=1": 1,
+   "release-then-persist | crash@None | lag=2": 1
+  },
+  "safe_cases": [
+   "persist-first | crash@None | lag=0",
+   "persist-first | crash@persist | lag=0",
+   "persist-first | crash@persist | lag=1",
+   "persist-first | crash@release | lag=0",
+   "persist-first | crash@release | lag=1",
+   "persist-first | crash@sign | lag=0",
+   "persist-first | crash@sign | lag=1",
+   "release-then-persist | crash@None | lag=0",
+   "release-then-persist | crash@release | lag=0",
+   "release-then-persist | crash@release | lag=1",
+   "release-then-persist | crash@sign | lag=0",
+   "release-then-persist | crash@sign | lag=1",
+   "sign-persist-release | crash@None | lag=0",
+   "sign-persist-release | crash@persist | lag=0",
+   "sign-persist-release | crash@persist | lag=1",
+   "sign-persist-release | crash@release | lag=0",
+   "sign-persist-release | crash@release | lag=1",
+   "sign-persist-release | crash@sign | lag=0",
+   "sign-persist-release | crash@sign | lag=1"
+  ],
+  "PASS_persist_first_sync": true,
+  "FAIL_release_then_persist_sync": true,
+  "FAIL_any_lag": true,
+  "seconds": 0.1
+ },
+ "s3_two_signers": {
+  "independent_stores": {
+   "signatures_each": 5,
+   "reused_leaves": 5,
+   "forgery_first_leaf": {
+    "signatures_on_leaf": 2,
+    "per_try": 4.108212409522921e-12,
+    "expected_tries": 243414872532.38885
+   }
+  },
+  "partitioned": {
+   "reused_leaves": 0
+  },
+  "collision_probability_first_signature_each": 1.0,
+  "PASS_partitioned": true,
+  "FAIL_independent": true,
+  "seconds": 0.0
+ },
+ "s4_shared_tree": {
+  "per_branch_counter": {
+   "reused_leaves": 1,
+   "forgery": {
+    "signatures_on_leaf": 2,
+    "per_try": 1.9716355355648543e-12,
+    "expected_tries": 507193130759.59033
+   }
+  },
+  "per_key_counter": {
+   "reused_leaves": 0
+  },
+  "sig_X_valid_for_X": true,
+  "sig_X_valid_for_Y": false,
+  "sig_X_valid_if_sighash_ignores_leaf": true,
+  "PASS_per_key": true,
+  "FAIL_per_branch": true,
+  "seconds": 0.0
+ },
+ "s5_exhaustion": {
+  "leaf_select_problems": [],
+  "wrap_demo": {
+   "u64-wrapping signer": {
+    "kinds_after_last": [
+     "stateful",
+     "stateful",
+     "stateful"
+    ],
+    "reused_leaves": [
+     [
+      0,
+      191
+     ]
+    ]
+   },
+   "spec signer": {
+    "kinds_after_last": [
+     "stateful",
+     "stateless",
+     "stateless"
+    ],
+    "reused_leaves": []
+   }
+  },
+  "budgets": {
+   "stateless_2^40_lifetime": {
+    "1 sig/min": "2090485.3 years",
+    "1 sig/s": "34841.4 years",
+    "10 sig/s": "3484.1 years",
+    "1000 sig/s": "34.8 years"
+   },
+   "stateful_lifetime": {
+    "UXMSS d31 (32)": {
+     "100 tx/day": "0.32 days",
+     "10k tx/day": "0.0032 days",
+     "1M tx/day": "3.2e-05 days"
+    },
+    "UXMSS d255 (256)": {
+     "100 tx/day": "2.56 days",
+     "10k tx/day": "0.0256 days",
+     "1M tx/day": "0.000256 days"
+    },
+    "BXMSS d10": {
+     "100 tx/day": "10.2 days",
+     "10k tx/day": "0.102 days",
+     "1M tx/day": "0.00102 days"
+    },
+    "BXMSS d16": {
+     "100 tx/day": "655 days",
+     "10k tx/day": "6.55 days",
+     "1M tx/day": "0.0655 days"
+    },
+    "BXMSS d20": {
+     "100 tx/day": "1.05e+04 days",
+     "10k tx/day": "105 days",
+     "1M tx/day": "1.05 days"
+    }
+   }
+  },
+  "PASS_leaf_select_spec": true,
+  "PASS_spec_signer": true,
+  "FAIL_wrapping_signer": true,
+  "seconds": 0.1
+ },
+ "s6_bdk_mark_exhausted_race": {
+  "start next=7": {
+   "counts": {
+    "SAFE: exhausted": 802,
+    "LOST: mark_exhausted returned Ok but state is ('Next', 8)": 464,
+    "OTHER: mark=Err(Io(rename: tmp missing)) final=('Next', 8)": 400,
+    "FAIL-CLOSED: state file corrupt": 336
+   },
+   "example_traces": {
+    "SAFE: exhausted": {
+     "outcome": {
+      "reserve": "Ok(None)",
+      "mark": "Ok",
+      "final": [
+       "Exhausted"
+      ],
+      "lock_left": false
+     },
+     "trace": [
+      "M L300 File::create(tmp)",
+      "M L301 write_all('exhausted\\n')",
+      "M L302 sync_all + drop",
+      "M L304 rename(tmp, state)",
+      "M L306 sync dir",
+      "R L331 lock acquired",
+      "R L332 read -> ('Exhausted',)"
+     ]
+    },
+    "LOST: mark_exhausted returned Ok but state is ('Next', 8)": {
+     "outcome": {
+      "reserve": "Ok(7)",
+      "mark": "Ok",
+      "final": [
+       "Next",
+       8
+      ],
+      "lock_left": false
+     },
+     "trace": [
+      "M L300 File::create(tmp)",
+      "M L301 write_all('exhausted\\n')",
+      "M L302 sync_all + drop",
+      "R L331 lock acquired",
+      "R L332 read -> ('Next', 7)",
+      "M L304 rename(tmp, state)",
+      "M L306 sync dir",
+      "R L300 File::create(tmp)",
+      "R L301 write_all('next=8\\n')",
+      "R L302 sync_all + drop",
+      "R L304 rename(tmp, state)",
+      "R L306 sync dir",
+      "R L345 return, L247 lock removed"
+     ]
+    },
+    "OTHER: mark=Err(Io(rename: tmp missing)) final=('Next', 8)": {
+     "outcome": {
+      "mark": "Err(Io(rename: tmp missing))",
+      "reserve": "Ok(7)",
+      "final": [
+       "Next",
+       8
+      ],
+      "lock_left": false
+     },
+     "trace": [
+      "M L300 File::create(tmp)",
+      "M L301 write_all('exhausted\\n')",
+      "M L302 sync_all + drop",
+      "R L331 lock acquired",
+      "R L332 read -> ('Next', 7)",
+      "R L300 File::create(tmp)",
+      "R L301 write_all('next=8\\n')",
+      "R L302 sync_all + drop",
+      "R L304 rename(tmp, state)",
+      "R L306 sync dir",
+      "R L345 return, L247 lock removed"
+     ]
+    },
+    "FAIL-CLOSED: state file corrupt": {
+     "outcome": {
+      "reserve": "Err(Io(rename: tmp missing)), lock leaked",
+      "mark": "Ok",
+      "final": [
+       "Err",
+       "Corrupt"
+      ],
+      "lock_left": true
+     },
+     "trace": [
+      "M L300 File::create(tmp)",
+      "R L331 lock acquired",
+      "R L332 read -> ('Next', 7)",
+      "R L300 File::create(tmp)",
+      "M L301 write_all('exhausted\\n')",
+      "M L302 sync_all + drop",
+      "M L304 rename(tmp, state)",
+      "M L306 sync dir",
+      "R L301 write_all('next=8\\n')",
+      "R L302 sync_all + drop"
+     ]
+    }
+   }
+  },
+  "start next=12345": {
+   "counts": {
+    "SAFE: exhausted": 802,
+    "LOST: mark_exhausted returned Ok but state is ('Next', 12346)": 600,
+    "OTHER: mark=Err(Io(rename: tmp missing)) final=('Next', 12346)": 600
+   },
+   "example_traces": {
+    "SAFE: exhausted": {
+     "outcome": {
+      "reserve": "Ok(None)",
+      "mark": "Ok",
+      "final": [
+       "Exhausted"
+      ],
+      "lock_left": false
+     },
+     "trace": [
+      "M L300 File::create(tmp)",
+      "M L301 write_all('exhausted\\n')",
+      "M L302 sync_all + drop",
+      "M L304 rename(tmp, state)",
+      "M L306 sync dir",
+      "R L331 lock acquired",
+      "R L332 read -> ('Exhausted',)"
+     ]
+    },
+    "LOST: mark_exhausted returned Ok but state is ('Next', 12346)": {
+     "outcome": {
+      "reserve": "Ok(12345)",
+      "mark": "Ok",
+      "final": [
+       "Next",
+       12346
+      ],
+      "lock_left": false
+     },
+     "trace": [
+      "M L300 File::create(tmp)",
+      "M L301 write_all('exhausted\\n')",
+      "M L302 sync_all + drop",
+      "R L331 lock acquired",
+      "R L332 read -> ('Next', 12345)",
+      "M L304 rename(tmp, state)",
+      "M L306 sync dir",
+      "R L300 File::create(tmp)",
+      "R L301 write_all('next=12346\\n')",
+      "R L302 sync_all + drop",
+      "R L304 rename(tmp, state)",
+      "R L306 sync dir",
+      "R L345 return, L247 lock removed"
+     ]
+    },
+    "OTHER: mark=Err(Io(rename: tmp missing)) final=('Next', 12346)": {
+     "outcome": {
+      "mark": "Err(Io(rename: tmp missing))",
+      "reserve": "Ok(12345)",
+      "final": [
+       "Next",
+       12346
+      ],
+      "lock_left": false
+     },
+     "trace": [
+      "M L300 File::create(tmp)",
+      "M L301 write_all('exhausted\\n')",
+      "M L302 sync_all + drop",
+      "R L331 lock acquired",
+      "R L332 read -> ('Next', 12345)",
+      "R L300 File::create(tmp)",
+      "R L301 write_all('next=12346\\n')",
+      "R L302 sync_all + drop",
+      "R L304 rename(tmp, state)",
+      "R L306 sync dir",
+      "R L345 return, L247 lock removed"
+     ]
+    }
+   }
+  },
+  "chain_with_rollback": {
+   "distribution over 2002 orders": {
+    "0 reused, mark=Ok": 676,
+    "6 reused, mark=Ok": 80,
+    "6 reused, mark=Err": 400,
+    "1 reused, mark=Err": 790,
+    "1 reused, mark=Ok": 56
+   },
+   "mark_after_reserve (no race)": {
+    "mark": "Ok",
+    "handed_out": [
+     3
+    ],
+    "reused": [
+     3
+    ]
+   },
+   "mark_before_reserve (no race)": {
+    "mark": "Ok",
+    "handed_out": [],
+    "reused": []
+   },
+   "race: mark lands between read (L332) and write (L340)": {
+    "mark": "Ok",
+    "handed_out": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "reused": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "worst over all 2002 orders": {
+    "mark": "Ok",
+    "handed_out": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "reused": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  },
+  "RACE_REPRODUCED": true,
+  "seconds": 4.9
+ }
+}
