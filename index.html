@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waystone key options for custodians</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#f2f2f2);--soft:light-dark(#555,#a9b0bb);--line:light-dark(#e6e6e6,#262b33);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.05;margin:0}
+main{max-width:1240px;margin:0 auto;padding:28px 20px 48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+.rail{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--amber) 0 25%,var(--blue) 25% 50%,var(--red) 50% 75%,var(--green) 75%);margin-bottom:22px}
+h1{font-size:clamp(30px,4.6vw,48px);margin-bottom:10px}
+.sub{color:var(--soft);margin:0 0 22px;max-width:62ch}
+.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:26px}
+label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
+input{font:16px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:150px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink)}
+.chk input{width:22px;height:22px;min-height:0}
+input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+</style>
+<div class="rail" aria-hidden="true"></div>
+<h1>Waystone gives custodians three key choices. The quantum-safe ones cost about 3 to 30 times more per spend.</h1>
+<p class="sub">Waystone, the Bitcoin cryptography upgrade proposal posted 17 Dec 2026, lets each spending branch use a bigger elliptic curve, the hash-based SHRINCS, or both. Here's what each costs and what it asks of you.</p>
+<form class="ctl" onsubmit="return false">
+  <label>Fee rate (sat/vB)<input id="rate" type="number" min="0" step="1" value="5"></label>
+  <label>Inputs signed per spend<input id="inp" type="number" min="1" step="1" value="1"></label>
+  <label class="chk"><input id="k1" type="checkbox"> Add today's secp256k1 key too</label>
+</form>
+
+<style>
+.opts{display:grid;gap:16px}
+.opt{border:2px solid var(--line);border-left-width:10px;border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr);gap:18px;align-items:center}
+@media(max-width:760px){.opt{grid-template-columns:minmax(0,1fr)}}
+.opt h2{font-size:22px;margin-bottom:4px}
+.tag{font-size:14px;color:var(--soft);margin:0}
+.track{background:var(--line);height:26px;border-radius:6px;overflow:hidden}
+.fill{height:100%;border-radius:6px;transition:width .3s}
+.nums{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:15px}
+.nums b{font-size:20px}
+ul.req{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--soft)}
+</style>
+<div class="opts" id="opts"></div>
+
+<style>
+.foot{margin-top:34px;font-size:14px;color:var(--soft);max-width:82ch}
+.foot h2{font-size:20px;color:var(--ink);margin-bottom:8px}
+.foot li{margin-bottom:6px}
+</style>
+<section class="foot">
+<h2>Where the numbers come from</h2>
+<ul>
+<li>Key and signature sizes: the Waystone proposal on Delving Bitcoin, 17 Dec 2026, and the SHRINCS spec (P-521 66 B key / 131 B signature; SHRINCS 48 B key, 548–4,619 B stateful, 5,777 B stateless). Stateful size shown at its smallest, 548 B; it grows with each use.</li>
+<li>secp256k1 add-on: BIP-340 sizes, 32 B key and 64 B signature.</li>
+<li>Fees count only keys and signatures, at the witness discount (4 bytes = 1 vB). Scripts and Merkle paths add a little more to every option.</li>
+<li>Stateful burdens: pinned SHRINCS spec and answered shrincs.review findings (fee bumps and failed rounds use up signatures).</li>
+<li>Waystone is a proposal, not a Bitcoin rule. Sizes and options may change.</li>
+</ul>
+</section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const opts=[
+ {n:"secp521r1 (P-521)",c:"var(--amber)",tag:"A larger elliptic curve. Buys time against quantum computers; not quantum-proof.",k:66,s:131,
+  req:["No signing state to manage","Same habits as today's keys","Long-term safety rests on one curve holding up"]},
+ {n:"SHRINCS, stateful",c:"var(--blue)",tag:"Hash-based and quantum-safe, smallest when you track a counter.",k:48,s:548,
+  req:["One active signer per key, never cloned or restored from backup","Fee bumps and failed rounds use up signatures","Signatures grow with each use; plan for running out"]},
+ {n:"SHRINCS, stateless",c:"var(--red)",tag:"Hash-based and quantum-safe, no counter, biggest signatures.",k:48,s:5777,
+  req:["No counter to protect","Safe after restores and device swaps","Highest fee per spend"]},
+ {n:"Hybrid: P-521 + SHRINCS",c:"var(--green)",tag:"Both must verify. Safe if either holds.",k:114,s:679,
+  req:["Everything SHRINCS stateful needs, plus a curve key","Still protected if either scheme is broken","Signatures jump to 5,908 B when state is unsure"]}
+];
+const fmt=n=>Math.round(n).toLocaleString();
+function draw(){
+  const r=Math.max(0,parseFloat($("rate").value)||0),inp=Math.max(1,parseInt($("inp").value)||1),add=$("k1").checked?96:0;
+  const rows=opts.map(o=>{const b=(o.k+o.s+add)*inp;return{...o,b,vb:b/4,fee:b/4*r}});
+  const max=Math.max(...rows.map(x=>x.b));
+  $("opts").innerHTML=rows.map(o=>`<div class="opt" style="border-left-color:${o.c}">
+   <div><h2>${o.n}</h2><p class="tag">${o.tag}</p><ul class="req">${o.req.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+   <div><div class="track"><div class="fill" style="width:${Math.max(2,o.b/max*100)}%;background:${o.c}"></div></div>
+   <div class="nums"><span><b>${fmt(o.b)}</b> bytes</span><span><b>${fmt(o.vb)}</b> vB</span><span><b>${fmt(o.fee)}</b> sats</span></div></div></div>`).join("");
+}
+document.querySelector("form").addEventListener("input",draw);
+draw();
+}
+</script>
+</body>
+</html>
