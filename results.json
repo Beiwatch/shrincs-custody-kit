@@ -51,7 +51,7 @@
   },
   "PASS_spec_signer": true,
   "FAIL_naive": true,
-  "seconds": 2.4
+  "seconds": 1.8
  },
  "s2_failover": {
   "cases": {
@@ -463,7 +463,7 @@
    }
   },
   "RACE_REPRODUCED": true,
-  "seconds": 4.8
+  "seconds": 6.5
  },
  "s7_failover_exhaustion": {
   "tree": "UXMSS depth 3 (4 stateful leaves), all used by the primary",
@@ -573,5 +573,130 @@
   "PASS_counter_past_end_mark_cannot_be_lost": true,
   "FAIL_u64_counter_past_end_wraps": true,
   "seconds": 0.0
+ },
+ "s8_cross_key_state_overwrite": {
+  "tree": "UXMSS depth 15 (16 stateful leaves) for two keys K_A and K_B",
+  "cases": {
+   "bare | lower over higher (K_B ctr=1 -> K_A ctr=5)": {
+    "sync_accepted": true,
+    "a_kinds_after": [
+     "stateful",
+     "stateful",
+     "stateful",
+     "stateful"
+    ],
+    "a_reused_leaves": 4,
+    "a_counters_after": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "sample_reused_leaf_per_try": "2^-36.7"
+   },
+   "bare | higher over lower (K_A ctr=5 -> K_B ctr=1)": {
+    "sync_accepted": true,
+    "b_reused_leaves": 0,
+    "b_kind_after": "stateful",
+    "b_skipped_leaves": 4,
+    "b_prematurely_exhausted": false
+   },
+   "bare | exhausted over live (K_A exhausted -> K_B ctr=1)": {
+    "sync_accepted": true,
+    "b_reused_leaves": 0,
+    "b_kind_after": "stateless",
+    "b_skipped_leaves": 0,
+    "b_prematurely_exhausted": true
+   },
+   "monotonic_bare | lower over higher": {
+    "sync_accepted": false,
+    "a_kinds_after": [
+     "stateful",
+     "stateful",
+     "stateful",
+     "stateful"
+    ],
+    "a_reused_leaves": 0,
+    "a_counters_after": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "monotonic_bare | higher over lower": {
+    "sync_accepted": true,
+    "b_reused_leaves": 0,
+    "b_kind_after": "stateful",
+    "b_skipped_leaves": 4,
+    "b_prematurely_exhausted": false
+   },
+   "monotonic_bare | exhausted over live": {
+    "sync_accepted": true,
+    "b_reused_leaves": 0,
+    "b_kind_after": "stateless",
+    "b_skipped_leaves": 0,
+    "b_prematurely_exhausted": true
+   },
+   "bound | lower over higher": {
+    "sync_accepted": false,
+    "a_kinds_after": [
+     "stateful",
+     "stateful",
+     "stateful",
+     "stateful"
+    ],
+    "a_reused_leaves": 0,
+    "a_counters_after": [
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "bound | higher over lower": {
+    "sync_accepted": false,
+    "b_reused_leaves": 0,
+    "b_kind_after": "stateful",
+    "b_skipped_leaves": 0,
+    "b_prematurely_exhausted": false
+   },
+   "bound | exhausted over live": {
+    "sync_accepted": false,
+    "b_reused_leaves": 0,
+    "b_kind_after": "stateful",
+    "b_skipped_leaves": 0,
+    "b_prematurely_exhausted": false
+   },
+   "bound | untagged sync record rejected": {
+    "sync_accepted": false,
+    "a_kind_after": "stateful",
+    "a_next_counter_used": 5,
+    "a_reused_leaves": 0
+   },
+   "bare | swapped state file on disk": {
+    "a_kinds_after_swap": [
+     "stateful",
+     "stateful",
+     "stateful"
+    ],
+    "a_reused_leaves": 3
+   },
+   "bound | swapped state file on disk": {
+    "a_kinds_after_swap": [
+     "stateless-refused",
+     "stateless-refused",
+     "stateless-refused"
+    ],
+    "a_reused_leaves": 0
+   }
+  },
+  "FAIL_bare_lower_over_higher_reuses": true,
+  "FAIL_bare_higher_over_lower_skips": true,
+  "FAIL_monotonic_bare_still_skips_or_exhausts": true,
+  "PASS_bound_rejects_all_cross_key_syncs": true,
+  "PASS_bound_rejects_untagged_record": true,
+  "PASS_bound_refuses_swapped_file": true,
+  "seconds": 0.1
  }
 }
