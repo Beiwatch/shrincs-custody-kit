@@ -1,0 +1,874 @@
+{
+ "note": "Prototype. Simulated signing on the custody kit's SHRINCS model; not real SHRINCS, not production, not audited. Each scenario runs one identical case list with and without the guard (s9: guard with the log-chain check off vs on).",
+ "spec_pin": "PIN-R4-bip: SHRINCS/bips 7bfbd444c4dd8b3899413509b4c0fec5a5c3a1de, bip-XXXX.md and bip-XXXX/docs/state.md",
+ "summary_table": [
+  {
+   "scenario": "s1_backup_restore",
+   "cases": 2,
+   "reused_without_guard": 2,
+   "reused_with_guard": 0,
+   "PASS": true
+  },
+  {
+   "scenario": "s2_failover",
+   "cases": 36,
+   "reused_without_guard": 17,
+   "reused_with_guard": 0,
+   "PASS": true
+  },
+  {
+   "scenario": "s3_two_signers",
+   "cases": 3,
+   "reused_without_guard": 10,
+   "reused_with_guard": 0,
+   "PASS": true
+  },
+  {
+   "scenario": "s6_mark_exhausted_race",
+   "cases": 2002,
+   "reused_without_guard": 3726,
+   "reused_with_guard": 0,
+   "PASS": true
+  },
+  {
+   "scenario": "s7_failover_exhaustion",
+   "cases": 14,
+   "reused_without_guard": 18,
+   "reused_with_guard": 0,
+   "PASS": true
+  },
+  {
+   "scenario": "s8_budget_fee_bumps",
+   "cases": 1,
+   "reused_without_guard": 0,
+   "reused_with_guard": 0,
+   "PASS": true
+  },
+  {
+   "scenario": "s9_coordinator_restore",
+   "cases": 3,
+   "reused_without_guard": 10,
+   "reused_with_guard": 0,
+   "PASS": true,
+   "limit_case": {
+    "cases": 1,
+    "reused_without_guard": 5,
+    "cases_with_reuse_without_guard": 1,
+    "reused_with_guard": 5,
+    "cases_with_reuse_with_guard": 1
+   }
+  }
+ ],
+ "unit_tests": {
+  "run": 27,
+  "failures": 0,
+  "errors": 0,
+  "passed": true
+ },
+ "all_pass": true,
+ "seconds": 55.2,
+ "scenarios": {
+  "s1_backup_restore": {
+   "summary": {
+    "cases": 2,
+    "reused_without_guard": 2,
+    "cases_with_reuse_without_guard": 2,
+    "reused_with_guard": 0,
+    "cases_with_reuse_with_guard": 0,
+    "PASS": true
+   },
+   "cases": {
+    "1 restore(s)": {
+     "without": 1,
+     "with": 0,
+     "without_kinds": [
+      "stateful",
+      "stateful"
+     ],
+     "with_kinds": [
+      "stateful",
+      "stateless"
+     ],
+     "with_alerts": [
+      "RESTORE_SUSPECTED"
+     ]
+    },
+    "3 restore(s)": {
+     "without": 1,
+     "with": 0,
+     "without_kinds": [
+      "stateful",
+      "stateful",
+      "stateful",
+      "stateful"
+     ],
+     "with_kinds": [
+      "stateful",
+      "stateless",
+      "stateless",
+      "stateless"
+     ],
+     "with_alerts": [
+      "RESTORE_SUSPECTED"
+     ]
+    }
+   },
+   "seconds": 0.0
+  },
+  "s2_failover": {
+   "summary": {
+    "cases": 36,
+    "reused_without_guard": 17,
+    "cases_with_reuse_without_guard": 17,
+    "reused_with_guard": 0,
+    "cases_with_reuse_with_guard": 0,
+    "PASS": true
+   },
+   "cases": {
+    "persist-first | crash before persist | lag=0": {
+     "without": 0,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "persist-first | crash before persist | lag=1": {
+     "without": 0,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "persist-first | crash before persist | lag=2": {
+     "without": 1,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "persist-first | crash before sign | lag=0": {
+     "without": 0,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "persist-first | crash before sign | lag=1": {
+     "without": 0,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "persist-first | crash before sign | lag=2": {
+     "without": 1,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "persist-first | crash before release | lag=0": {
+     "without": 0,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "persist-first | crash before release | lag=1": {
+     "without": 0,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "persist-first | crash before release | lag=2": {
+     "without": 1,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "persist-first | crash before None | lag=0": {
+     "without": 0,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "persist-first | crash before None | lag=1": {
+     "without": 1,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "persist-first | crash before None | lag=2": {
+     "without": 1,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "sign-persist-release | crash before persist | lag=0": {
+     "without": 0,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "sign-persist-release | crash before persist | lag=1": {
+     "without": 0,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "sign-persist-release | crash before persist | lag=2": {
+     "without": 1,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "sign-persist-release | crash before sign | lag=0": {
+     "without": 0,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "sign-persist-release | crash before sign | lag=1": {
+     "without": 0,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "sign-persist-release | crash before sign | lag=2": {
+     "without": 1,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "sign-persist-release | crash before release | lag=0": {
+     "without": 0,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "sign-persist-release | crash before release | lag=1": {
+     "without": 0,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "sign-persist-release | crash before release | lag=2": {
+     "without": 1,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "sign-persist-release | crash before None | lag=0": {
+     "without": 0,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "sign-persist-release | crash before None | lag=1": {
+     "without": 1,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "sign-persist-release | crash before None | lag=2": {
+     "without": 1,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "release-then-persist | crash before persist | lag=0": {
+     "without": 1,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "release-then-persist | crash before persist | lag=1": {
+     "without": 1,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "release-then-persist | crash before persist | lag=2": {
+     "without": 1,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "release-then-persist | crash before sign | lag=0": {
+     "without": 0,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "release-then-persist | crash before sign | lag=1": {
+     "without": 0,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "release-then-persist | crash before sign | lag=2": {
+     "without": 1,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "release-then-persist | crash before release | lag=0": {
+     "without": 0,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "release-then-persist | crash before release | lag=1": {
+     "without": 0,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "release-then-persist | crash before release | lag=2": {
+     "without": 1,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "release-then-persist | crash before None | lag=0": {
+     "without": 0,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "release-then-persist | crash before None | lag=1": {
+     "without": 1,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    },
+    "release-then-persist | crash before None | lag=2": {
+     "without": 1,
+     "with": 0,
+     "with_standby": "stateless",
+     "with_old_primary": "fenced"
+    }
+   },
+   "notice": "stateful budget forfeited on failover; plan key rotation",
+   "seconds": 0.5
+  },
+  "s3_two_signers": {
+   "summary": {
+    "cases": 3,
+    "reused_without_guard": 10,
+    "cases_with_reuse_without_guard": 2,
+    "reused_with_guard": 0,
+    "cases_with_reuse_with_guard": 0,
+    "PASS": true
+   },
+   "cases": {
+    "independent stores": {
+     "without": 5,
+     "with": 0,
+     "with_B_start": "refused: lease held",
+     "with_A": [
+      "stateful",
+      "stateful",
+      "stateful",
+      "stateful",
+      "stateful"
+     ],
+     "with_B": [
+      "fenced",
+      "fenced",
+      "fenced",
+      "fenced",
+      "fenced"
+     ]
+    },
+    "partitioned ranges (B from 16)": {
+     "without": 0,
+     "with": 0,
+     "with_B_start": "refused: lease held",
+     "with_A": [
+      "stateful",
+      "stateful",
+      "stateful",
+      "stateful",
+      "stateful"
+     ],
+     "with_B": [
+      "fenced",
+      "fenced",
+      "fenced",
+      "fenced",
+      "fenced"
+     ]
+    },
+    "independent, B forced on": {
+     "without": 5,
+     "with": 0,
+     "with_B_start": "took over",
+     "with_A": [
+      "fenced",
+      "fenced",
+      "fenced",
+      "fenced",
+      "fenced"
+     ],
+     "with_B": [
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless"
+     ]
+    }
+   },
+   "seconds": 0.1
+  },
+  "s6_mark_exhausted_race": {
+   "summary": {
+    "cases": 2002,
+    "reused_without_guard": 3726,
+    "cases_with_reuse_without_guard": 1326,
+    "reused_with_guard": 0,
+    "cases_with_reuse_with_guard": 0,
+    "mark_lost_without_guard": 1064,
+    "mark_lost_with_guard": 0,
+    "mark_sweep_schedules": 4004,
+    "stateful_signature_after_mark_with_guard": 0,
+    "PASS": true
+   },
+   "mark_lost_by_start": {
+    "without": {
+     "7": 464,
+     "12345": 600
+    },
+    "with": {
+     "7": 0,
+     "12345": 0
+    }
+   },
+   "seconds": 52.7
+  },
+  "s7_failover_exhaustion": {
+   "summary": {
+    "cases": 14,
+    "reused_without_guard": 18,
+    "cases_with_reuse_without_guard": 10,
+    "reused_with_guard": 0,
+    "cases_with_reuse_with_guard": 0,
+    "PASS": true
+   },
+   "cases": {
+    "UXMSS-3 | counter past end | synchronous": {
+     "without": 0,
+     "with": 0,
+     "with_standby": [
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless"
+     ],
+     "with_primary_after": [
+      "stateless",
+      "stateless"
+     ]
+    },
+    "UXMSS-3 | counter past end | 1 behind": {
+     "without": 1,
+     "with": 0,
+     "with_standby": [
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless"
+     ],
+     "with_primary_after": [
+      "stateless",
+      "stateless"
+     ]
+    },
+    "UXMSS-3 | counter past end | 2 behind": {
+     "without": 2,
+     "with": 0,
+     "with_standby": [
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless"
+     ],
+     "with_primary_after": [
+      "stateless",
+      "stateless"
+     ]
+    },
+    "UXMSS-3 | counter past end | 4 behind": {
+     "without": 4,
+     "with": 0,
+     "with_standby": [
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless"
+     ],
+     "with_primary_after": [
+      "stateless",
+      "stateless"
+     ]
+    },
+    "UXMSS-3 | counter past end | counter replicated, mark lost": {
+     "without": 0,
+     "with": 0,
+     "with_standby": [
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless"
+     ],
+     "with_primary_after": [
+      "stateless",
+      "stateless"
+     ]
+    },
+    "UXMSS-3 | separate flag | synchronous": {
+     "without": 0,
+     "with": 0,
+     "with_standby": [
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless"
+     ],
+     "with_primary_after": [
+      "stateless",
+      "stateless"
+     ]
+    },
+    "UXMSS-3 | separate flag | 1 behind": {
+     "without": 1,
+     "with": 0,
+     "with_standby": [
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless"
+     ],
+     "with_primary_after": [
+      "stateless",
+      "stateless"
+     ]
+    },
+    "UXMSS-3 | separate flag | 2 behind": {
+     "without": 2,
+     "with": 0,
+     "with_standby": [
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless"
+     ],
+     "with_primary_after": [
+      "stateless",
+      "stateless"
+     ]
+    },
+    "UXMSS-3 | separate flag | 4 behind": {
+     "without": 4,
+     "with": 0,
+     "with_standby": [
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless"
+     ],
+     "with_primary_after": [
+      "stateless",
+      "stateless"
+     ]
+    },
+    "UXMSS-3 | separate flag | counter replicated, mark lost": {
+     "without": 1,
+     "with": 0,
+     "with_standby": [
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless"
+     ],
+     "with_primary_after": [
+      "stateless",
+      "stateless"
+     ]
+    },
+    "BXMSS-64 | counter past end | synchronous": {
+     "without": 1,
+     "with": 0,
+     "with_standby": [
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless"
+     ],
+     "with_primary_after": [
+      "stateless",
+      "stateless"
+     ]
+    },
+    "BXMSS-64 | counter past end | counter replicated, mark lost": {
+     "without": 1,
+     "with": 0,
+     "with_standby": [
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless"
+     ],
+     "with_primary_after": [
+      "stateless",
+      "stateless"
+     ]
+    },
+    "BXMSS-64 | separate flag | synchronous": {
+     "without": 0,
+     "with": 0,
+     "with_standby": [
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless"
+     ],
+     "with_primary_after": [
+      "stateless",
+      "stateless"
+     ]
+    },
+    "BXMSS-64 | separate flag | counter replicated, mark lost": {
+     "without": 1,
+     "with": 0,
+     "with_standby": [
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless"
+     ],
+     "with_primary_after": [
+      "stateless",
+      "stateless"
+     ]
+    }
+   },
+   "note": "the guard has one exhaustion encoding (flag + counter); the kit's encoding label is part of the case name only",
+   "seconds": 0.3
+  },
+  "s8_budget_fee_bumps": {
+   "summary": {
+    "cases": 1,
+    "reused_without_guard": 0,
+    "reused_with_guard": 0,
+    "warnings_without_guard": 0,
+    "warnings_with_guard": 3,
+    "PASS": true
+   },
+   "without": {
+    "reused": 0,
+    "warnings": 0,
+    "stateful_ended_day": 43
+   },
+   "with": {
+    "reused": 0,
+    "warnings": 3,
+    "timeline": [
+     {
+      "day": 24,
+      "alert": "BUDGET_50",
+      "message": "50% of stateful budget used (256 of 512)",
+      "used_pct": 51.0,
+      "days_left_projection": 18.7,
+      "by_purpose": {
+       "payment": 165,
+       "fee_bump": 68,
+       "failed_round": 28,
+       "other": 0
+      }
+     },
+     {
+      "day": 33,
+      "alert": "BUDGET_75",
+      "message": "75% of stateful budget used (384 of 512)",
+      "used_pct": 76.0,
+      "days_left_projection": 8.7,
+      "by_purpose": {
+       "payment": 246,
+       "fee_bump": 101,
+       "failed_round": 42,
+       "other": 0
+      }
+     },
+     {
+      "day": 39,
+      "alert": "BUDGET_90",
+      "message": "90% of stateful budget used (461 of 512)",
+      "used_pct": 91.6,
+      "days_left_projection": 3.1,
+      "by_purpose": {
+       "payment": 300,
+       "fee_bump": 121,
+       "failed_round": 48,
+       "other": 0
+      }
+     },
+     {
+      "day": 43,
+      "alert": "EXHAUSTED",
+      "message": "last stateful counter 511 reserved; stateless from now on",
+      "used_pct": 100.0,
+      "days_left_projection": 0.0,
+      "by_purpose": {
+       "payment": 332,
+       "fee_bump": 132,
+       "failed_round": 48,
+       "other": 0
+      }
+     }
+    ],
+    "final": {
+     "stateful_total": 512,
+     "stateful_used": 512,
+     "stateful_remaining": 0,
+     "used_pct": 100.0,
+     "stateful_by_purpose": {
+      "payment": 332,
+      "fee_bump": 132,
+      "failed_round": 48,
+      "other": 0
+     },
+     "stateless_by_purpose": {
+      "payment": 148,
+      "fee_bump": 59,
+      "failed_round": 18,
+      "other": 0
+     },
+     "overhead_pct": 35.2,
+     "rate_per_day": 0.0,
+     "days_left": 0.0,
+     "warnings_fired": [
+      50,
+      75,
+      90
+     ],
+     "exhausted": true,
+     "stateless_only": false,
+     "lock_reason": null
+    }
+   },
+   "seconds": 1.2
+  },
+  "s9_coordinator_restore": {
+   "summary": {
+    "cases": 3,
+    "reused_without_guard": 10,
+    "cases_with_reuse_without_guard": 2,
+    "reused_with_guard": 0,
+    "cases_with_reuse_with_guard": 0,
+    "limit_case": {
+     "cases": 1,
+     "reused_without_guard": 5,
+     "cases_with_reuse_without_guard": 1,
+     "reused_with_guard": 5,
+     "cases_with_reuse_with_guard": 1
+    },
+    "PASS": true
+   },
+   "cases": {
+    "coordinator + signer counter restored, head behind": {
+     "without": 5,
+     "with": 0,
+     "without_kinds": [
+      "stateful",
+      "stateful",
+      "stateful",
+      "stateful",
+      "stateful"
+     ],
+     "with_kinds": [
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless"
+     ],
+     "with_alerts": [
+      "COORDINATOR_ROLLBACK"
+     ]
+    },
+    "coordinator + signer counter restored, log regrown past the watermark": {
+     "without": 5,
+     "with": 0,
+     "without_kinds": [
+      "stateful",
+      "stateful",
+      "stateful",
+      "stateful",
+      "stateful"
+     ],
+     "with_kinds": [
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless"
+     ],
+     "with_alerts": [
+      "COORDINATOR_ROLLBACK"
+     ]
+    },
+    "coordinator restored alone": {
+     "without": 0,
+     "with": 0,
+     "without_kinds": [
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless"
+     ],
+     "with_kinds": [
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless",
+      "stateless"
+     ],
+     "with_alerts": [
+      "COORDINATOR_ROLLBACK"
+     ]
+    },
+    "LIMIT: coordinator, counter and watermark all restored": {
+     "without": 5,
+     "with": 5,
+     "without_kinds": [
+      "stateful",
+      "stateful",
+      "stateful",
+      "stateful",
+      "stateful"
+     ],
+     "with_kinds": [
+      "stateful",
+      "stateful",
+      "stateful",
+      "stateful",
+      "stateful"
+     ],
+     "with_alerts": []
+    }
+   },
+   "note": "without = guard with the log-chain check off; with = check on",
+   "seconds": 0.2
+  }
+ }
+}
