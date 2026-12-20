@@ -1,0 +1,259 @@
+{
+ "key_id": "773cf3bf208ffd3a",
+ "coordinator_before": {
+  "structure": [
+   0,
+   16
+  ],
+  "epoch": 1,
+  "active": "primary",
+  "lease_expires": 1797786098.9109278,
+  "next": 1,
+  "exhausted": false,
+  "stateless_only": false,
+  "lock_reason": null
+ },
+ "steps": [
+  {
+   "t": 1797782989.626644,
+   "who": "primary",
+   "op": "resume",
+   "reply": {
+    "ok": true,
+    "epoch": 1,
+    "local": {
+     "key_id": "773cf3bf208ffd3a",
+     "signer": "primary",
+     "epoch": 1,
+     "next": 1,
+     "locked": false
+    },
+    "pid": 76906
+   },
+   "signature_returned": false
+  },
+  {
+   "t": 1797782989.634231,
+   "who": "standby",
+   "op": "take_over(force=True)",
+   "reply": {
+    "ok": true,
+    "epoch": 2,
+    "notice": "stateful budget forfeited on failover; plan key rotation",
+    "pid": 76907
+   },
+   "signature_returned": false
+  },
+  {
+   "t": 1797782989.634807,
+   "who": "primary",
+   "op": "sign tx3 (old primary, epoch 1)",
+   "reply": {
+    "ok": false,
+    "refused": "Fenced",
+    "error": "stale epoch 1 for primary (current epoch 2 held by standby)",
+    "pid": 76906
+   },
+   "signature_returned": false
+  },
+  {
+   "t": 1797782989.63485,
+   "who": "primary",
+   "op": "renew (old primary)",
+   "reply": {
+    "ok": false,
+    "refused": "Fenced",
+    "error": "cannot renew: stale epoch",
+    "pid": 76906
+   },
+   "signature_returned": false
+  },
+  {
+   "t": 1797782997.806926,
+   "who": "standby",
+   "op": "sign tx3",
+   "reply": {
+    "ok": true,
+    "kind": "stateless",
+    "counter": null,
+    "pid": 76907
+   },
+   "signature_returned": true
+  }
+ ],
+ "primary_lease_valid_at_takeover": true,
+ "old_primary_refusal": {
+  "refused": "Fenced",
+  "message": "stale epoch 1 for primary (current epoch 2 held by standby)",
+  "signature_produced": false,
+  "renew_refusal": "cannot renew: stale epoch",
+  "primary_local_unchanged": true
+ },
+ "processes": {
+  "primary": 76906,
+  "standby": 76907
+ },
+ "tx3": {
+  "txid": "fec0d42da5f69aee246a4bac078e202170853ecb197556c6eaeb3816f9c9bf86",
+  "input": "00fa0a1691174b7dbb15e40042c8bc12270534eb7ed71e2dce74a3036a5fae0b:0",
+  "in_sats": 5000000,
+  "out_sats": 4995314,
+  "to": "tb1zj9jylsevgs9m0zycq7qs53kr86q5gejedlhzqhdjuvun420z5pmqhvytqv",
+  "fee": 4686,
+  "vsize": 1562,
+  "feerate_sat_vb": 3.0
+ },
+ "tx3_signature": {
+  "type": "stateless",
+  "bytes": 5777,
+  "verified_reference": true,
+  "signer": "standby"
+ },
+ "coordinator_after": {
+  "structure": [
+   0,
+   16
+  ],
+  "epoch": 2,
+  "active": "standby",
+  "lease_expires": 1797786587.8698628,
+  "next": 1,
+  "exhausted": false,
+  "stateless_only": true,
+  "lock_reason": "stateful budget forfeited on failover; plan key rotation"
+ },
+ "coordinator_log": [
+  {
+   "seq": 1,
+   "kind": "register",
+   "body": {
+    "epoch": 1,
+    "signer": "primary",
+    "structure": [
+     0,
+     16
+    ],
+    "ts": 1797782498.9109278
+   },
+   "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+   "hash": "c96a54967b676819a208786d294b512070c2ec4e88e4ab7db22fe62670b65af5"
+  },
+  {
+   "seq": 2,
+   "kind": "signature",
+   "body": {
+    "counter": "0",
+    "epoch": 1,
+    "path": "stateful",
+    "purpose": "payment",
+    "signer": "primary",
+    "ts": 1797782498.9109278
+   },
+   "prev": "c96a54967b676819a208786d294b512070c2ec4e88e4ab7db22fe62670b65af5",
+   "hash": "14c792ad32b7d03286d00dce7b1742b5ac81432487435fa1fc85da8181b19581"
+  },
+  {
+   "seq": 3,
+   "kind": "acquire",
+   "body": {
+    "epoch": 2,
+    "signer": "standby",
+    "ts": 1797782987.8698628
+   },
+   "prev": "14c792ad32b7d03286d00dce7b1742b5ac81432487435fa1fc85da8181b19581",
+   "hash": "20751b455e29599ac9035a280135d123000a7995d495ae23c54e371584841fbe"
+  },
+  {
+   "seq": 4,
+   "kind": "lock",
+   "body": {
+    "code": "STATEFUL_FORFEITED",
+    "reason": "stateful budget forfeited on failover; plan key rotation",
+    "ts": 1797782987.8698628
+   },
+   "prev": "20751b455e29599ac9035a280135d123000a7995d495ae23c54e371584841fbe",
+   "hash": "8750647d66a653465e4e9eea96c25b159f0d50a7dcc3d13f563cf757de7743f1"
+  },
+  {
+   "seq": 5,
+   "kind": "signature",
+   "body": {
+    "counter": null,
+    "epoch": 2,
+    "path": "stateless",
+    "purpose": "payment",
+    "signer": "standby",
+    "ts": 1797782987.8698628
+   },
+   "prev": "8750647d66a653465e4e9eea96c25b159f0d50a7dcc3d13f563cf757de7743f1",
+   "hash": "a8ebbcddcdac60aef5edb62e427caf78d2f2660731eed36fcdc59fedbe385e69"
+  }
+ ],
+ "alerts": [
+  {
+   "key": "773cf3bf208ffd3a",
+   "level": "INFO",
+   "code": "FAILOVER",
+   "message": "epoch 1 -> 2, new active signer standby"
+  },
+  {
+   "key": "773cf3bf208ffd3a",
+   "level": "ALERT",
+   "code": "STATEFUL_FORFEITED",
+   "message": "stateful budget forfeited on failover; plan key rotation"
+  }
+ ],
+ "budget": {
+  "stateful_total": 17,
+  "stateful_used": 1,
+  "stateful_remaining": 0,
+  "used_pct": 5.9,
+  "stateful_by_purpose": {
+   "payment": 1,
+   "fee_bump": 0,
+   "failed_round": 0,
+   "other": 0
+  },
+  "stateless_by_purpose": {
+   "payment": 1,
+   "fee_bump": 0,
+   "failed_round": 0,
+   "other": 0
+  },
+  "overhead_pct": 0.0,
+  "rate_per_day": 0.14,
+  "days_left": 0.0,
+  "warnings_fired": [],
+  "exhausted": false,
+  "stateless_only": true,
+  "lock_reason": "stateful budget forfeited on failover; plan key rotation"
+ },
+ "primary": {
+  "local": {
+   "key_id": "773cf3bf208ffd3a",
+   "signer": "primary",
+   "epoch": 1,
+   "next": 1,
+   "locked": false
+  },
+  "watermark": [
+   2,
+   "14c792ad32b7d03286d00dce7b1742b5ac81432487435fa1fc85da8181b19581"
+  ]
+ },
+ "standby": {
+  "local": {
+   "key_id": "773cf3bf208ffd3a",
+   "signer": "standby",
+   "epoch": 2,
+   "next": null,
+   "locked": false
+  },
+  "watermark": [
+   4,
+   "8750647d66a653465e4e9eea96c25b159f0d50a7dcc3d13f563cf757de7743f1"
+  ]
+ },
+ "legacy_state_file": "exhausted",
+ "vendored_commit": "b3f02cbb89d73cabfd69ca3e81c2c145d735eb79"
+}

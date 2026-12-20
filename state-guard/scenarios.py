@@ -525,10 +525,18 @@ def s9():
                     "with_kinds": g["kinds"], "with_alerts": g["alerts"]}
     main = {k: v for k, v in cases.items() if not k.startswith("LIMIT")}
     lim = {k: v for k, v in cases.items() if k.startswith("LIMIT")}
-    s = summarise(main)
+    # Totals count every case, the documented limit case included, consistently with the
+    # limit_case sub-entry; excluding_limit_case holds the totals the PASS criterion uses.
+    s = summarise(cases)
+    s["totals_include_limit_case"] = True
+    s["excluding_limit_case"] = ex = summarise(main)
     s["limit_case"] = summarise(lim)
-    s["PASS"] = s["reused_with_guard"] == 0 and s["reused_without_guard"] > 0 and all(
+    s["PASS"] = ex["reused_with_guard"] == 0 and ex["reused_without_guard"] > 0 and all(
         "COORDINATOR_ROLLBACK" in v["with_alerts"] for k, v in main.items() if "alone" not in k)
+    s["pass_criterion"] = ("no reuse with the guard outside the documented limit case "
+                           "(excluding_limit_case.reused_with_guard == 0), reuse without the check "
+                           "> 0, and COORDINATOR_ROLLBACK raised in the restored-counter cases; the "
+                           "limit case is expected to reuse with and without the guard")
     return {"summary": s, "cases": cases,
             "note": "without = guard with the log-chain check off; with = check on"}
 

@@ -33,8 +33,9 @@ def main():
         row = {"scenario": name, "cases": sm["cases"],
                "reused_without_guard": sm["reused_without_guard"],
                "reused_with_guard": sm["reused_with_guard"], "PASS": sm["PASS"]}
-        if "limit_case" in sm:
-            row["limit_case"] = sm["limit_case"]
+        for k in ("totals_include_limit_case", "excluding_limit_case", "limit_case"):
+            if k in sm:
+                row[k] = sm[k]
         table.append(row)
     shutil.rmtree(S.RUN, ignore_errors=True)
     out = {"note": "Prototype. Simulated signing on the custody kit's SHRINCS model; "

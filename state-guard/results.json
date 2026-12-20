@@ -46,10 +46,18 @@
   },
   {
    "scenario": "s9_coordinator_restore",
-   "cases": 3,
-   "reused_without_guard": 10,
-   "reused_with_guard": 0,
+   "cases": 4,
+   "reused_without_guard": 15,
+   "reused_with_guard": 5,
    "PASS": true,
+   "totals_include_limit_case": true,
+   "excluding_limit_case": {
+    "cases": 3,
+    "reused_without_guard": 10,
+    "cases_with_reuse_without_guard": 2,
+    "reused_with_guard": 0,
+    "cases_with_reuse_with_guard": 0
+   },
    "limit_case": {
     "cases": 1,
     "reused_without_guard": 5,
@@ -66,7 +74,7 @@
   "passed": true
  },
  "all_pass": true,
- "seconds": 55.2,
+ "seconds": 49.5,
  "scenarios": {
   "s1_backup_restore": {
    "summary": {
@@ -413,7 +421,7 @@
      ]
     }
    },
-   "seconds": 0.1
+   "seconds": 0.0
   },
   "s6_mark_exhausted_race": {
    "summary": {
@@ -438,7 +446,7 @@
      "12345": 0
     }
    },
-   "seconds": 52.7
+   "seconds": 47.1
   },
   "s7_failover_exhaustion": {
    "summary": {
@@ -765,15 +773,23 @@
      "lock_reason": null
     }
    },
-   "seconds": 1.2
+   "seconds": 1.1
   },
   "s9_coordinator_restore": {
    "summary": {
-    "cases": 3,
-    "reused_without_guard": 10,
-    "cases_with_reuse_without_guard": 2,
-    "reused_with_guard": 0,
-    "cases_with_reuse_with_guard": 0,
+    "cases": 4,
+    "reused_without_guard": 15,
+    "cases_with_reuse_without_guard": 3,
+    "reused_with_guard": 5,
+    "cases_with_reuse_with_guard": 1,
+    "totals_include_limit_case": true,
+    "excluding_limit_case": {
+     "cases": 3,
+     "reused_without_guard": 10,
+     "cases_with_reuse_without_guard": 2,
+     "reused_with_guard": 0,
+     "cases_with_reuse_with_guard": 0
+    },
     "limit_case": {
      "cases": 1,
      "reused_without_guard": 5,
@@ -781,7 +797,8 @@
      "reused_with_guard": 5,
      "cases_with_reuse_with_guard": 1
     },
-    "PASS": true
+    "PASS": true,
+    "pass_criterion": "no reuse with the guard outside the documented limit case (excluding_limit_case.reused_with_guard == 0), reuse without the check > 0, and COORDINATOR_ROLLBACK raised in the restored-counter cases; the limit case is expected to reuse with and without the guard"
    },
    "cases": {
     "coordinator + signer counter restored, head behind": {

@@ -1,0 +1,2201 @@
+{
+ "note": "Real SHRINCS signatures (reference shrincs_sign) on throwaway test keys, each verified with the reference shrincs_verify. Offline: nothing broadcast. Signers ran as separate OS processes sharing one SQLite coordinator.",
+ "vendored_commit": "b3f02cbb89d73cabfd69ca3e81c2c145d735eb79",
+ "guard_py_sha256_unchanged_rules": "2a28da2d438ec8f469477f7e18c1d02da535b8c37565719eb958e9e62fed91ab",
+ "structure": [
+  0,
+  10
+ ],
+ "summary": {
+  "a": {
+   "title": "a) failover (standby takes over, primary still active)",
+   "reused_without_guard": 2,
+   "reused_with_guard": 0,
+   "cases": [
+    "failover"
+   ]
+  },
+  "b": {
+   "title": "b) signer local state restored from an earlier copy",
+   "reused_without_guard": 4,
+   "reused_with_guard": 0,
+   "cases": [
+    "counter file and watermark restored",
+    "counter file restored"
+   ]
+  },
+  "c": {
+   "title": "c) coordinator restored from backup (hash-chain check)",
+   "reused_without_guard": 4,
+   "reused_with_guard": 0,
+   "cases": [
+    "coordinator + signer counter restored, head behind",
+    "coordinator + signer counter restored, log regrown past the watermark",
+    "coordinator restored alone"
+   ],
+   "limit_case": {
+    "case": "LIMIT: coordinator, counter and watermark all restored",
+    "reused_without_guard": 2,
+    "reused_with_guard": 2
+   }
+  }
+ },
+ "signatures_total": 93,
+ "signatures_verified": 93,
+ "unit_tests": {
+  "run": 6,
+  "failures": 0,
+  "errors": 0,
+  "passed": true
+ },
+ "checks": [
+  {
+   "check": "every released signature verifies with the reference shrincs_verify",
+   "PASS": true
+  },
+  {
+   "check": "primary and standby ran as separate OS processes",
+   "PASS": true
+  },
+  {
+   "check": "(a) without guard: primary and standby signed different messages with the SAME counter",
+   "PASS": true
+  },
+  {
+   "check": "(a) with guard: old primary fenced on every attempt, nothing signed after takeover",
+   "PASS": true
+  },
+  {
+   "check": "(a) with guard: standby signed stateless only",
+   "PASS": true
+  },
+  {
+   "check": "(a) with guard: FAILOVER + STATEFUL_FORFEITED alerts",
+   "PASS": true
+  },
+  {
+   "check": "(b0) with guard: RESTORE_SUSPECTED, key locked, signatures after restore stateless",
+   "PASS": true
+  },
+  {
+   "check": "(b1) with guard: RESTORE_SUSPECTED, key locked, signatures after restore stateless",
+   "PASS": true
+  },
+  {
+   "check": "(c0) with guard: COORDINATOR_ROLLBACK, signatures after restore stateless",
+   "PASS": true
+  },
+  {
+   "check": "(c1) with guard: COORDINATOR_ROLLBACK, signatures after restore stateless",
+   "PASS": true
+  },
+  {
+   "check": "(c2) with guard: COORDINATOR_ROLLBACK/RESTORE_SUSPECTED, signatures after restore stateless",
+   "PASS": true
+  },
+  {
+   "check": "(a) reuse without guard > 0 and with guard == 0",
+   "PASS": true
+  },
+  {
+   "check": "(b) reuse without guard > 0 and with guard == 0",
+   "PASS": true
+  },
+  {
+   "check": "(c) reuse without guard > 0 and with guard == 0",
+   "PASS": true
+  },
+  {
+   "check": "funded keys in keys/ not modified (mtime, stat only)",
+   "PASS": true
+  }
+ ],
+ "PASS": true,
+ "seconds": 69.2,
+ "runs": [
+  {
+   "run": "a_with",
+   "reused_leaves": 0,
+   "reuse": [],
+   "signatures": [
+    {
+     "signer": "primary",
+     "pid": 77147,
+     "msg": "pay-0",
+     "msg_hash": "766fbdcb5b43428578c2038c2ad846a1773b9ca8ec15e20f3217f682af9bdcc6",
+     "kind": "stateful",
+     "counter": 0,
+     "leaf": [
+      1,
+      254
+     ],
+     "sig_bytes": 548,
+     "sig_sha256": "d14de05960b825c3b1d3a4bcc41e4cc4621ade7bc97c5580fc03f6d483fc774b",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77147,
+     "msg": "pay-1",
+     "msg_hash": "2cfa3bd44534bf058d2181a5118a32faf03cc6b5f17fff4a7f40f811ce8d64f6",
+     "kind": "stateful",
+     "counter": 1,
+     "leaf": [
+      1,
+      253
+     ],
+     "sig_bytes": 564,
+     "sig_sha256": "4b5a2c8d1d015a013cae08cdda95ba128cde6f12ff31b33cf457519cb6fd9f30",
+     "verified": true
+    },
+    {
+     "signer": "standby",
+     "pid": 77154,
+     "msg": "standby-pay-1",
+     "msg_hash": "2320cb7be8a02acec3da1dcb52507625fafabe1ee6b5f6897982036042c5b94d",
+     "kind": "stateless",
+     "counter": null,
+     "leaf": null,
+     "sig_bytes": 5777,
+     "sig_sha256": "8bb252af8491ef0597e09221823525efe3994edfe46bddd6e1d7bdf11d4dcd7b",
+     "verified": true
+    },
+    {
+     "signer": "standby",
+     "pid": 77154,
+     "msg": "standby-pay-2",
+     "msg_hash": "4832b95b05d9907c29ec51e349bb11a6e2060eb88405b4422e58e0ebd3566669",
+     "kind": "stateless",
+     "counter": null,
+     "leaf": null,
+     "sig_bytes": 5777,
+     "sig_sha256": "7158d444daebcd451a3570320087900c869d199923a3b40409b363c1b183f79e",
+     "verified": true
+    }
+   ],
+   "refused": [
+    {
+     "signer": "primary",
+     "pid": 77147,
+     "msg": "pay-2",
+     "refused": "Fenced",
+     "error": "stale epoch 1 for primary (current epoch 2 held by standby)"
+    },
+    {
+     "signer": "primary",
+     "pid": 77147,
+     "msg": "pay-3",
+     "refused": "Fenced",
+     "error": "stale epoch 1 for primary (current epoch 2 held by standby)"
+    }
+   ],
+   "events": [
+    "primary pay-0: stateful ctr 0",
+    "primary pay-1: stateful ctr 1",
+    "standby standby-pay-1: stateless",
+    "primary pay-2: REFUSED (Fenced)",
+    "standby standby-pay-2: stateless",
+    "primary pay-3: REFUSED (Fenced)"
+   ],
+   "alerts": [
+    "FAILOVER",
+    "STATEFUL_FORFEITED"
+   ],
+   "pids": {
+    "primary": 77147,
+    "standby": 77154
+   },
+   "all_verified": true,
+   "stateful": 2,
+   "stateless": 2,
+   "primary_renew_after_takeover": "Fenced",
+   "scenario": "a",
+   "case": "failover",
+   "side": "with"
+  },
+  {
+   "run": "a_without",
+   "reused_leaves": 2,
+   "reuse": [
+    {
+     "leaf_index_height": [
+      1,
+      252
+     ],
+     "counters": [
+      2
+     ],
+     "signers": [
+      [
+       "primary",
+       77145,
+       "pay-2"
+      ],
+      [
+       "standby",
+       77153,
+       "standby-pay-2"
+      ]
+     ],
+     "all_verified": true
+    },
+    {
+     "leaf_index_height": [
+      1,
+      253
+     ],
+     "counters": [
+      1
+     ],
+     "signers": [
+      [
+       "primary",
+       77145,
+       "pay-1"
+      ],
+      [
+       "standby",
+       77153,
+       "standby-pay-1"
+      ]
+     ],
+     "all_verified": true
+    }
+   ],
+   "signatures": [
+    {
+     "signer": "primary",
+     "pid": 77145,
+     "msg": "pay-0",
+     "msg_hash": "1243bbf611ea20608dfbbb8bb7769bfa98bb606ab830ad464f4e30aa2c707002",
+     "kind": "stateful",
+     "counter": 0,
+     "leaf": [
+      1,
+      254
+     ],
+     "sig_bytes": 548,
+     "sig_sha256": "70705da882cf00d2be08afcc9f5ffc6de17cd0e5fd9244128629f1d1f76fe9b5",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77145,
+     "msg": "pay-1",
+     "msg_hash": "bc11e6573d4598cf2e5df880e1e7ac5f1ca37dcb94f92189625e177a1ac7df55",
+     "kind": "stateful",
+     "counter": 1,
+     "leaf": [
+      1,
+      253
+     ],
+     "sig_bytes": 564,
+     "sig_sha256": "fac104237d0559fe0f446eb6b44b9faa692c52d3f335afcb38a22e1e7e4e10d3",
+     "verified": true
+    },
+    {
+     "signer": "standby",
+     "pid": 77153,
+     "msg": "standby-pay-1",
+     "msg_hash": "8920d55aa0a607bb56900060f5f4a55864c38c9fc919b7d753c925fd94361bb8",
+     "kind": "stateful",
+     "counter": 1,
+     "leaf": [
+      1,
+      253
+     ],
+     "sig_bytes": 564,
+     "sig_sha256": "adf2454dd886753a8c42e88c9a67101791f36c7e34f5ec26fcd529a520d9bbdd",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77145,
+     "msg": "pay-2",
+     "msg_hash": "38a6a7a2f014fa0e12cff5a934724d1ae1b07f92a57810e6f54996c6cc366d7e",
+     "kind": "stateful",
+     "counter": 2,
+     "leaf": [
+      1,
+      252
+     ],
+     "sig_bytes": 580,
+     "sig_sha256": "93451ef0e4674393550abc14dfb46fe76b2f047cfea08051b66b4871ebbba7be",
+     "verified": true
+    },
+    {
+     "signer": "standby",
+     "pid": 77153,
+     "msg": "standby-pay-2",
+     "msg_hash": "337ed7c4331f78e01757a6a4e952b6db5c7aefad8fbd5e2746eba08e1f63662d",
+     "kind": "stateful",
+     "counter": 2,
+     "leaf": [
+      1,
+      252
+     ],
+     "sig_bytes": 580,
+     "sig_sha256": "a658a4169b482d46da82a639ee2a364f6110ab7e827fdf5b3f9cfdb6b04ad86a",
+     "verified": true
+    }
+   ],
+   "refused": [],
+   "events": [
+    "primary pay-0: stateful ctr 0",
+    "primary pay-1: stateful ctr 1",
+    "standby standby-pay-1: stateful ctr 1",
+    "primary pay-2: stateful ctr 2",
+    "standby standby-pay-2: stateful ctr 2"
+   ],
+   "alerts": [],
+   "pids": {
+    "primary": 77145,
+    "standby": 77153
+   },
+   "all_verified": true,
+   "stateful": 5,
+   "stateless": 0,
+   "scenario": "a",
+   "case": "failover",
+   "side": "without"
+  },
+  {
+   "run": "b0_with",
+   "reused_leaves": 0,
+   "reuse": [],
+   "signatures": [
+    {
+     "signer": "primary",
+     "pid": 77146,
+     "msg": "pay-0",
+     "msg_hash": "4124286f7d7faebf74b5a0e2494190204c101bcca29f6fd3d79cb366dc280f89",
+     "kind": "stateful",
+     "counter": 0,
+     "leaf": [
+      1,
+      254
+     ],
+     "sig_bytes": 548,
+     "sig_sha256": "58237235c1ab9e7724ba41532871f4766fbb566f95bf6ea465155b1c590e1bc5",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77146,
+     "msg": "pay-1",
+     "msg_hash": "8f1c0e946ea379f46aa78e11be8f76c432510975e983fef821f185af3a1d5534",
+     "kind": "stateful",
+     "counter": 1,
+     "leaf": [
+      1,
+      253
+     ],
+     "sig_bytes": 564,
+     "sig_sha256": "94d9a7e8cfc86840346dbb094999836a037496528067e37cd2402de74366541d",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77146,
+     "msg": "pay-2",
+     "msg_hash": "371f5010daa6a194c6a39835f855cf90309b8e283e700742a342d2c1c5797f1c",
+     "kind": "stateful",
+     "counter": 2,
+     "leaf": [
+      1,
+      252
+     ],
+     "sig_bytes": 580,
+     "sig_sha256": "e178769a5e2ef1901ba8167439c81f721b88f455e97750f8a92f430ac64c84ef",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77146,
+     "msg": "after-restore-0",
+     "msg_hash": "48ead048a8c45df2f4ad6e769093bf18467247ea097d9ce2a1ffc206c42b078f",
+     "kind": "stateless",
+     "counter": null,
+     "leaf": null,
+     "sig_bytes": 5777,
+     "sig_sha256": "b815ddbc130eab11e444ff80e81cd259eb882e7a0f2438f363e9af17bf63a241",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77146,
+     "msg": "after-restore-1",
+     "msg_hash": "9100ba040a3360ec265dc8403490891174ce2bb630b41a193826cc73fb21ea3a",
+     "kind": "stateless",
+     "counter": null,
+     "leaf": null,
+     "sig_bytes": 5777,
+     "sig_sha256": "68df91d0fcc50f37ba881e970b58c09d762aa6f8a12d47c8fd9b644e2e61e02e",
+     "verified": true
+    }
+   ],
+   "refused": [],
+   "events": [
+    "primary pay-0: stateful ctr 0",
+    "primary pay-1: stateful ctr 1",
+    "primary pay-2: stateful ctr 2",
+    "primary after-restore-0: stateless",
+    "primary after-restore-1: stateless"
+   ],
+   "alerts": [
+    "RESTORE_SUSPECTED"
+   ],
+   "pids": {
+    "primary": 77146
+   },
+   "all_verified": true,
+   "stateful": 3,
+   "stateless": 2,
+   "scenario": "b",
+   "case": "counter file restored",
+   "side": "with"
+  },
+  {
+   "run": "b0_without",
+   "reused_leaves": 2,
+   "reuse": [
+    {
+     "leaf_index_height": [
+      1,
+      252
+     ],
+     "counters": [
+      2
+     ],
+     "signers": [
+      [
+       "primary",
+       77151,
+       "pay-2"
+      ],
+      [
+       "primary",
+       77151,
+       "after-restore-1"
+      ]
+     ],
+     "all_verified": true
+    },
+    {
+     "leaf_index_height": [
+      1,
+      253
+     ],
+     "counters": [
+      1
+     ],
+     "signers": [
+      [
+       "primary",
+       77151,
+       "pay-1"
+      ],
+      [
+       "primary",
+       77151,
+       "after-restore-0"
+      ]
+     ],
+     "all_verified": true
+    }
+   ],
+   "signatures": [
+    {
+     "signer": "primary",
+     "pid": 77151,
+     "msg": "pay-0",
+     "msg_hash": "ddc16a28a7c6f56788e6cef4c8220893bf166522490019a8dfe154c1596b0526",
+     "kind": "stateful",
+     "counter": 0,
+     "leaf": [
+      1,
+      254
+     ],
+     "sig_bytes": 548,
+     "sig_sha256": "fd043f3e5cde7fc241f5650253cda655263d866fdd0b28c1f4fcc816393aab5b",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77151,
+     "msg": "pay-1",
+     "msg_hash": "a24ede49eea277dee3725d4a5e9ef58ebcc21d6e4da5b265926e7c3cff846b83",
+     "kind": "stateful",
+     "counter": 1,
+     "leaf": [
+      1,
+      253
+     ],
+     "sig_bytes": 564,
+     "sig_sha256": "ffca8d0332a64452c4353aed98d8351e5a4e4984ac63a8977178f846e2292e16",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77151,
+     "msg": "pay-2",
+     "msg_hash": "2ec749cafa9cb09d5ae6a5638b04eb47803f9a61680cdad34247ea69b1e084fa",
+     "kind": "stateful",
+     "counter": 2,
+     "leaf": [
+      1,
+      252
+     ],
+     "sig_bytes": 580,
+     "sig_sha256": "0c5743c8f4eafa52ae2dc993dbdb45af20fd67da401ddc9912fe40b014928549",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77151,
+     "msg": "after-restore-0",
+     "msg_hash": "a1feb3db2e5ee98fb78e3ff69ac39f65ebb1dcfbbe342e8320980d4632ea9eb5",
+     "kind": "stateful",
+     "counter": 1,
+     "leaf": [
+      1,
+      253
+     ],
+     "sig_bytes": 564,
+     "sig_sha256": "fc4c3cff4f36607fced7a46a6452f0b5cc0ba0de5a6f2be1473da8d32beadef9",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77151,
+     "msg": "after-restore-1",
+     "msg_hash": "d415f3e079a9cd1f66477173daf827ef6454146f6b6df58f1c3b404cb7b71f89",
+     "kind": "stateful",
+     "counter": 2,
+     "leaf": [
+      1,
+      252
+     ],
+     "sig_bytes": 580,
+     "sig_sha256": "0e93fccd883c5f38efdb68f47560e76f33e3e9dbe36f1417b37ea8f50955064d",
+     "verified": true
+    }
+   ],
+   "refused": [],
+   "events": [
+    "primary pay-0: stateful ctr 0",
+    "primary pay-1: stateful ctr 1",
+    "primary pay-2: stateful ctr 2",
+    "primary after-restore-0: stateful ctr 1",
+    "primary after-restore-1: stateful ctr 2"
+   ],
+   "alerts": [],
+   "pids": {
+    "primary": 77151
+   },
+   "all_verified": true,
+   "stateful": 5,
+   "stateless": 0,
+   "scenario": "b",
+   "case": "counter file restored",
+   "side": "without"
+  },
+  {
+   "run": "b1_with",
+   "reused_leaves": 0,
+   "reuse": [],
+   "signatures": [
+    {
+     "signer": "primary",
+     "pid": 77152,
+     "msg": "pay-0",
+     "msg_hash": "ce17918cec35f87f106f8c24deb294a33ebb6d4bd9b01ce9672a1fa4d983e24d",
+     "kind": "stateful",
+     "counter": 0,
+     "leaf": [
+      1,
+      254
+     ],
+     "sig_bytes": 548,
+     "sig_sha256": "848c1e8517ad0c1c4ef03ef7cdc77597f06f5ba4eb7022b07c5ced7ce9ac2e70",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77152,
+     "msg": "pay-1",
+     "msg_hash": "0c476e49c45ae5569009305ad8ddace03bea86142e82acfc66ca90cce0c61ec5",
+     "kind": "stateful",
+     "counter": 1,
+     "leaf": [
+      1,
+      253
+     ],
+     "sig_bytes": 564,
+     "sig_sha256": "3f80eeb84e6a15a2737f3a21671844b70434d913a5b3a3e00c50a01ea1e12ded",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77152,
+     "msg": "pay-2",
+     "msg_hash": "03439e36f4c3a7bdf27b09ecd051ff10f84392b9351daee04568d8309d72e664",
+     "kind": "stateful",
+     "counter": 2,
+     "leaf": [
+      1,
+      252
+     ],
+     "sig_bytes": 580,
+     "sig_sha256": "d0fffba39362d7fbe6fdeae596bca9440b8aae9806bf39a3875b4c86b24cc8b5",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77152,
+     "msg": "after-restore-0",
+     "msg_hash": "356a125fb3dfb67ae7e9aca535b66cd391de39221c18e106628540c89f970287",
+     "kind": "stateless",
+     "counter": null,
+     "leaf": null,
+     "sig_bytes": 5777,
+     "sig_sha256": "4f36ff6738cbe060905f09d8f702fa6b6d9e317dd546f84d8f74b23ebf278cff",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77152,
+     "msg": "after-restore-1",
+     "msg_hash": "dc33bda168de380a47fec9f4763626f3e6158c4f2818fb8661072c968a807e4d",
+     "kind": "stateless",
+     "counter": null,
+     "leaf": null,
+     "sig_bytes": 5777,
+     "sig_sha256": "2414aa7c1407eff27c29f3cc563b97a4b3f726627c53c9fb6d7d7e59259799ba",
+     "verified": true
+    }
+   ],
+   "refused": [],
+   "events": [
+    "primary pay-0: stateful ctr 0",
+    "primary pay-1: stateful ctr 1",
+    "primary pay-2: stateful ctr 2",
+    "primary after-restore-0: stateless",
+    "primary after-restore-1: stateless"
+   ],
+   "alerts": [
+    "RESTORE_SUSPECTED"
+   ],
+   "pids": {
+    "primary": 77152
+   },
+   "all_verified": true,
+   "stateful": 3,
+   "stateless": 2,
+   "scenario": "b",
+   "case": "counter file and watermark restored",
+   "side": "with"
+  },
+  {
+   "run": "b1_without",
+   "reused_leaves": 2,
+   "reuse": [
+    {
+     "leaf_index_height": [
+      1,
+      252
+     ],
+     "counters": [
+      2
+     ],
+     "signers": [
+      [
+       "primary",
+       77148,
+       "pay-2"
+      ],
+      [
+       "primary",
+       77148,
+       "after-restore-1"
+      ]
+     ],
+     "all_verified": true
+    },
+    {
+     "leaf_index_height": [
+      1,
+      253
+     ],
+     "counters": [
+      1
+     ],
+     "signers": [
+      [
+       "primary",
+       77148,
+       "pay-1"
+      ],
+      [
+       "primary",
+       77148,
+       "after-restore-0"
+      ]
+     ],
+     "all_verified": true
+    }
+   ],
+   "signatures": [
+    {
+     "signer": "primary",
+     "pid": 77148,
+     "msg": "pay-0",
+     "msg_hash": "e1a53e37e262a7f6094240412b3daf4676181de04e999a7e1f0072575260ff7b",
+     "kind": "stateful",
+     "counter": 0,
+     "leaf": [
+      1,
+      254
+     ],
+     "sig_bytes": 548,
+     "sig_sha256": "955589589299a8b04ea5921978ca50df9135b50db93ed0387e0a312f10e31690",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77148,
+     "msg": "pay-1",
+     "msg_hash": "cde054f252db1a0024af7db80a3cbfc2a3ff934ce0e7a44bd5ef1bd717ebd3df",
+     "kind": "stateful",
+     "counter": 1,
+     "leaf": [
+      1,
+      253
+     ],
+     "sig_bytes": 564,
+     "sig_sha256": "ac2f2bf8b20dc7751a93c7a53eea5b9e75e67a299f5ee0cdee8ffa06269a65d5",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77148,
+     "msg": "pay-2",
+     "msg_hash": "4d244a8863baee29cefc5c256d37fa3206ccba10b702e43120afdfe4711ccf59",
+     "kind": "stateful",
+     "counter": 2,
+     "leaf": [
+      1,
+      252
+     ],
+     "sig_bytes": 580,
+     "sig_sha256": "63fc044896256e808a860293cf1ba207485cffd4a9ed8babd9ae9c60e46b6196",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77148,
+     "msg": "after-restore-0",
+     "msg_hash": "bd0d28dd29fd6571b7d958a53c3d4f3408bf68745d9a241d49217c5f61f8ad83",
+     "kind": "stateful",
+     "counter": 1,
+     "leaf": [
+      1,
+      253
+     ],
+     "sig_bytes": 564,
+     "sig_sha256": "160eb27b5aeeba114ce27df0fdbd2118008a7d54a5eaed6f14f4c1ce00b4b7cb",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77148,
+     "msg": "after-restore-1",
+     "msg_hash": "b2ce3733ba4d7221be19fcd0e68679e16dca7ffba0752876c968b3f801b312c6",
+     "kind": "stateful",
+     "counter": 2,
+     "leaf": [
+      1,
+      252
+     ],
+     "sig_bytes": 580,
+     "sig_sha256": "7f496c00a050e76adfffecd3360e6e7e54e8136272bf25ca38c78e16eb6a1e01",
+     "verified": true
+    }
+   ],
+   "refused": [],
+   "events": [
+    "primary pay-0: stateful ctr 0",
+    "primary pay-1: stateful ctr 1",
+    "primary pay-2: stateful ctr 2",
+    "primary after-restore-0: stateful ctr 1",
+    "primary after-restore-1: stateful ctr 2"
+   ],
+   "alerts": [],
+   "pids": {
+    "primary": 77148
+   },
+   "all_verified": true,
+   "stateful": 5,
+   "stateless": 0,
+   "scenario": "b",
+   "case": "counter file and watermark restored",
+   "side": "without"
+  },
+  {
+   "run": "c0_with",
+   "reused_leaves": 0,
+   "reuse": [],
+   "signatures": [
+    {
+     "signer": "primary",
+     "pid": 77149,
+     "msg": "before-backup-0",
+     "msg_hash": "5f272c11e3bb9f3bdac5311d747430787c17dab9414329dcdaf4597c12168522",
+     "kind": "stateful",
+     "counter": 0,
+     "leaf": [
+      1,
+      254
+     ],
+     "sig_bytes": 548,
+     "sig_sha256": "f7d2e334ed1ea14666855f53ed03e17a2834f8c20ea6921a4310cb881c2e4d83",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77149,
+     "msg": "before-backup-1",
+     "msg_hash": "566691674451602190c125f95012b1139b03205b94bcf5272b5c2d3a5a878d8c",
+     "kind": "stateful",
+     "counter": 1,
+     "leaf": [
+      1,
+      253
+     ],
+     "sig_bytes": 564,
+     "sig_sha256": "f6f7055e67394ccd19548198fed1d865a2f267a28e980ea94f240d792ba5b165",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77149,
+     "msg": "before-backup-2",
+     "msg_hash": "a266e57047c4b76ea88d5e297fd5829a9bc528e29614d51530e5effd4f9b7165",
+     "kind": "stateful",
+     "counter": 2,
+     "leaf": [
+      1,
+      252
+     ],
+     "sig_bytes": 580,
+     "sig_sha256": "2dbddbe69a67be52dd3d5cd470d1abeceb4c6eb7258fc174af5b6c22ff7447c6",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77149,
+     "msg": "after-backup-0",
+     "msg_hash": "57816e897e14c835b0fdddf65fb4149f1395f7b870fa64fa1a91b216a2db9391",
+     "kind": "stateful",
+     "counter": 3,
+     "leaf": [
+      1,
+      251
+     ],
+     "sig_bytes": 596,
+     "sig_sha256": "34bac764c3b8bb2253811c2b0caa7943c1685f512a1cad088052ca2f493e9c26",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77149,
+     "msg": "after-backup-1",
+     "msg_hash": "a2cd813e85cccd6b317285986b6252b6eb11370a1ebfa874d2b1fd1e452158d6",
+     "kind": "stateful",
+     "counter": 4,
+     "leaf": [
+      1,
+      250
+     ],
+     "sig_bytes": 612,
+     "sig_sha256": "34a2bf25427a9e33c6dc58f36b26b428f43480fbcbd243d9d6fe43727be76fc3",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77149,
+     "msg": "after-backup-2",
+     "msg_hash": "6c31a668b10cca977ebd714db89cff90a2d68c8be134d2fbfb8911db99582b25",
+     "kind": "stateful",
+     "counter": 5,
+     "leaf": [
+      1,
+      249
+     ],
+     "sig_bytes": 628,
+     "sig_sha256": "0c1cde982b4bf04db0999b47f481c19381fdaf2a18cd327bbf7dff005b97d2f3",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77149,
+     "msg": "after-restore-0",
+     "msg_hash": "bb9c79126306b8c9bee14c532c37a0a66a716b97b0a4bc472222e7a4c38c8798",
+     "kind": "stateless",
+     "counter": null,
+     "leaf": null,
+     "sig_bytes": 5777,
+     "sig_sha256": "407a34e387461134c2ee2f9d8d7efa577de9ffc49aa14007450a5a14a89c05c6",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77149,
+     "msg": "after-restore-1",
+     "msg_hash": "786fdcb08d3f4d3f42acc165b20627a1ed91df4e3c5769787013bd0aa32f642a",
+     "kind": "stateless",
+     "counter": null,
+     "leaf": null,
+     "sig_bytes": 5777,
+     "sig_sha256": "d8f6c3e134b4d8b1dde13f422347cbd45b6a333cdac6bdadc5b92f9448905e47",
+     "verified": true
+    }
+   ],
+   "refused": [],
+   "events": [
+    "primary before-backup-0: stateful ctr 0",
+    "primary before-backup-1: stateful ctr 1",
+    "primary before-backup-2: stateful ctr 2",
+    "primary after-backup-0: stateful ctr 3",
+    "primary after-backup-1: stateful ctr 4",
+    "primary after-backup-2: stateful ctr 5",
+    "primary after-restore-0: stateless",
+    "primary after-restore-1: stateless"
+   ],
+   "alerts": [
+    "COORDINATOR_ROLLBACK"
+   ],
+   "pids": {
+    "primary": 77149
+   },
+   "all_verified": true,
+   "stateful": 6,
+   "stateless": 2,
+   "chain_check": true,
+   "scenario": "c",
+   "case": "coordinator + signer counter restored, head behind",
+   "side": "with"
+  },
+  {
+   "run": "c0_without",
+   "reused_leaves": 2,
+   "reuse": [
+    {
+     "leaf_index_height": [
+      1,
+      250
+     ],
+     "counters": [
+      4
+     ],
+     "signers": [
+      [
+       "primary",
+       77150,
+       "after-backup-1"
+      ],
+      [
+       "primary",
+       77150,
+       "after-restore-1"
+      ]
+     ],
+     "all_verified": true
+    },
+    {
+     "leaf_index_height": [
+      1,
+      251
+     ],
+     "counters": [
+      3
+     ],
+     "signers": [
+      [
+       "primary",
+       77150,
+       "after-backup-0"
+      ],
+      [
+       "primary",
+       77150,
+       "after-restore-0"
+      ]
+     ],
+     "all_verified": true
+    }
+   ],
+   "signatures": [
+    {
+     "signer": "primary",
+     "pid": 77150,
+     "msg": "before-backup-0",
+     "msg_hash": "08e53fb70031c8753195094fa4d6ca874434d4bb4b258d023bb9f5768fe9ea4a",
+     "kind": "stateful",
+     "counter": 0,
+     "leaf": [
+      1,
+      254
+     ],
+     "sig_bytes": 548,
+     "sig_sha256": "0d44afd6ff170f6f74f30c64f0592663061d981a7785fafe4c0be73ba6ddbf07",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77150,
+     "msg": "before-backup-1",
+     "msg_hash": "988a902ba900952b001ce4e1e57cc5ae3e9ed7d928d02caa77022b0dfddd5e03",
+     "kind": "stateful",
+     "counter": 1,
+     "leaf": [
+      1,
+      253
+     ],
+     "sig_bytes": 564,
+     "sig_sha256": "86884f66aa7f3a78cce6ecebac442d0c3fc9490ff6c163801d17057935a2f978",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77150,
+     "msg": "before-backup-2",
+     "msg_hash": "846356b9535bbc4e8b8cb1ff8202fccff572a44c901e4c9631a7f28b1fca19aa",
+     "kind": "stateful",
+     "counter": 2,
+     "leaf": [
+      1,
+      252
+     ],
+     "sig_bytes": 580,
+     "sig_sha256": "41b4249c9a373c3ab419a9251e9ef827ae68b72d320c95cfe49141fc9ca50e51",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77150,
+     "msg": "after-backup-0",
+     "msg_hash": "2a1b6c9f56d79c15b8c29c0c116e8996d373fd7fb87fbdb219277ad26c0149e4",
+     "kind": "stateful",
+     "counter": 3,
+     "leaf": [
+      1,
+      251
+     ],
+     "sig_bytes": 596,
+     "sig_sha256": "3bd5320b9006daf63284f40921c76be20cef9ed37fb6c24baf22c0a8a82b9a4e",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77150,
+     "msg": "after-backup-1",
+     "msg_hash": "21ac46d7d93f052855e6d3ee41aff0613beab67c02493f170ba4697bb1dce957",
+     "kind": "stateful",
+     "counter": 4,
+     "leaf": [
+      1,
+      250
+     ],
+     "sig_bytes": 612,
+     "sig_sha256": "f4a5895d15d4c67c0c8f878e1cb03f9074421fcbe3bf935c88dc38331e55c7d9",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77150,
+     "msg": "after-backup-2",
+     "msg_hash": "5bc03001827267b752c15402d27aa2430f9afee53e280ac7a21972428097a1bb",
+     "kind": "stateful",
+     "counter": 5,
+     "leaf": [
+      1,
+      249
+     ],
+     "sig_bytes": 628,
+     "sig_sha256": "eac7ee612dae464b86b39fd32454dec2b393740cc773fcfd9856633cd51fffcd",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77150,
+     "msg": "after-restore-0",
+     "msg_hash": "f6146b7f29d171cd2c0bf50d80a51843a113490aca9ddaadb7384d024432da61",
+     "kind": "stateful",
+     "counter": 3,
+     "leaf": [
+      1,
+      251
+     ],
+     "sig_bytes": 596,
+     "sig_sha256": "c3ab3fa5915be1e0c532600b62f999662312a7ac6149eb64eeb6a92583fb8f88",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77150,
+     "msg": "after-restore-1",
+     "msg_hash": "c3f7c44a9837a2b34f3f3e1ade0cb528799d5ad8e766a4910078dd564c27c879",
+     "kind": "stateful",
+     "counter": 4,
+     "leaf": [
+      1,
+      250
+     ],
+     "sig_bytes": 612,
+     "sig_sha256": "a8214e21c136c8f61769ddfb15eaca1c6a1c113a50be468e81263293d755b339",
+     "verified": true
+    }
+   ],
+   "refused": [],
+   "events": [
+    "primary before-backup-0: stateful ctr 0",
+    "primary before-backup-1: stateful ctr 1",
+    "primary before-backup-2: stateful ctr 2",
+    "primary after-backup-0: stateful ctr 3",
+    "primary after-backup-1: stateful ctr 4",
+    "primary after-backup-2: stateful ctr 5",
+    "primary after-restore-0: stateful ctr 3",
+    "primary after-restore-1: stateful ctr 4"
+   ],
+   "alerts": [],
+   "pids": {
+    "primary": 77150
+   },
+   "all_verified": true,
+   "stateful": 8,
+   "stateless": 0,
+   "chain_check": false,
+   "scenario": "c",
+   "case": "coordinator + signer counter restored, head behind",
+   "side": "without"
+  },
+  {
+   "run": "c1_with",
+   "reused_leaves": 0,
+   "reuse": [],
+   "signatures": [
+    {
+     "signer": "primary",
+     "pid": 77156,
+     "msg": "before-backup-0",
+     "msg_hash": "e13d4b5ea099b2c7c6ff05a6fa51b12a022149d548a142a07b10564b9a029a68",
+     "kind": "stateful",
+     "counter": 0,
+     "leaf": [
+      1,
+      254
+     ],
+     "sig_bytes": 548,
+     "sig_sha256": "3623c422a3a33c095e8aa581d23af287f91cc4ae4eb1ac03d853dc2aff56e268",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77156,
+     "msg": "before-backup-1",
+     "msg_hash": "993d884a7b961537bc1e6dfaaa68d1eeca928aefb83e4ff49be5e292fde7e8f5",
+     "kind": "stateful",
+     "counter": 1,
+     "leaf": [
+      1,
+      253
+     ],
+     "sig_bytes": 564,
+     "sig_sha256": "eefef12b51e5b25be4a9b464691f1952acab16b7325670a9e53ac0038331c5bc",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77156,
+     "msg": "before-backup-2",
+     "msg_hash": "d5e5e0f629010ef9dcce364cff4dc62a87acad0d83a9e9a8920876f59fb86551",
+     "kind": "stateful",
+     "counter": 2,
+     "leaf": [
+      1,
+      252
+     ],
+     "sig_bytes": 580,
+     "sig_sha256": "ccd2da3da014fabc32d03e440387b05f8447296cdf65bd7e492193a18f55c1ed",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77156,
+     "msg": "after-backup-0",
+     "msg_hash": "caa1a3ef6bf76abe110e1824fa9c8355c1203d57a6081570530d708d6eaa2f26",
+     "kind": "stateful",
+     "counter": 3,
+     "leaf": [
+      1,
+      251
+     ],
+     "sig_bytes": 596,
+     "sig_sha256": "fc2c4e4cb2ed72755dc8a7fa98c3fd395e3ff100550dd1749f13987a99bb60f6",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77156,
+     "msg": "after-backup-1",
+     "msg_hash": "592251c0c4543c99cd542b091bd933de904d923a53da802ad327a58db45d92c3",
+     "kind": "stateful",
+     "counter": 4,
+     "leaf": [
+      1,
+      250
+     ],
+     "sig_bytes": 612,
+     "sig_sha256": "de619f7c822f36cf5a88e2e38cdfcf72d7b1f4dc1cc6244b8da27d7272c4987d",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77156,
+     "msg": "after-backup-2",
+     "msg_hash": "6ec2026c9ea2ff808bf5d80e36c7681476d6fbf2f04f428a7f830f2853ed3e5b",
+     "kind": "stateful",
+     "counter": 5,
+     "leaf": [
+      1,
+      249
+     ],
+     "sig_bytes": 628,
+     "sig_sha256": "9f6cd213b096ec72641a73bfdd92c79884a20ed6c7c91ab4ca577fe57aa0c448",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77156,
+     "msg": "after-restore-0",
+     "msg_hash": "72b215f248aa0ad0f425f1363ecd19be2f63f9cfa5b3343db8f25012555e43bd",
+     "kind": "stateless",
+     "counter": null,
+     "leaf": null,
+     "sig_bytes": 5777,
+     "sig_sha256": "c698c598e950ee5c98f64e7fa760a9c01833b1aed5507f231aa470faee13a7b0",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77156,
+     "msg": "after-restore-1",
+     "msg_hash": "5abd66a87049cd483cb57375fa879ed1d7674528403ec9c16c4a163aa9c6a22c",
+     "kind": "stateless",
+     "counter": null,
+     "leaf": null,
+     "sig_bytes": 5777,
+     "sig_sha256": "db40bde6b872da67a01c14cb9d44b2b48ef8d3930e9600e21e69351873c0dc67",
+     "verified": true
+    }
+   ],
+   "refused": [],
+   "events": [
+    "primary before-backup-0: stateful ctr 0",
+    "primary before-backup-1: stateful ctr 1",
+    "primary before-backup-2: stateful ctr 2",
+    "primary after-backup-0: stateful ctr 3",
+    "primary after-backup-1: stateful ctr 4",
+    "primary after-backup-2: stateful ctr 5",
+    "primary after-restore-0: stateless",
+    "primary after-restore-1: stateless"
+   ],
+   "alerts": [
+    "COORDINATOR_ROLLBACK"
+   ],
+   "pids": {
+    "primary": 77156
+   },
+   "all_verified": true,
+   "stateful": 6,
+   "stateless": 2,
+   "chain_check": true,
+   "scenario": "c",
+   "case": "coordinator + signer counter restored, log regrown past the watermark",
+   "side": "with"
+  },
+  {
+   "run": "c1_without",
+   "reused_leaves": 2,
+   "reuse": [
+    {
+     "leaf_index_height": [
+      1,
+      250
+     ],
+     "counters": [
+      4
+     ],
+     "signers": [
+      [
+       "primary",
+       77155,
+       "after-backup-1"
+      ],
+      [
+       "primary",
+       77155,
+       "after-restore-1"
+      ]
+     ],
+     "all_verified": true
+    },
+    {
+     "leaf_index_height": [
+      1,
+      251
+     ],
+     "counters": [
+      3
+     ],
+     "signers": [
+      [
+       "primary",
+       77155,
+       "after-backup-0"
+      ],
+      [
+       "primary",
+       77155,
+       "after-restore-0"
+      ]
+     ],
+     "all_verified": true
+    }
+   ],
+   "signatures": [
+    {
+     "signer": "primary",
+     "pid": 77155,
+     "msg": "before-backup-0",
+     "msg_hash": "03d3f9af234648e3853e5403557d2e2010e499e2264b964f61f16c18f3787c7f",
+     "kind": "stateful",
+     "counter": 0,
+     "leaf": [
+      1,
+      254
+     ],
+     "sig_bytes": 548,
+     "sig_sha256": "1d7e0ffac7074ec2dbc5abc7c9c795b87a379b7d088cf01968613883ad57925d",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77155,
+     "msg": "before-backup-1",
+     "msg_hash": "d2871b84a9d70cf25a3deb177c92045aa5ed0b7b5c7c59af0f65cb7550373cf1",
+     "kind": "stateful",
+     "counter": 1,
+     "leaf": [
+      1,
+      253
+     ],
+     "sig_bytes": 564,
+     "sig_sha256": "f0daaeb4e8ae73843644ec2933aaa2263dc050d4c6b0b6b87107ebfa165932db",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77155,
+     "msg": "before-backup-2",
+     "msg_hash": "2458deda2e4e4f3f52a391d0b3c48fa6f0f4d485300cec170cee8f15116c2958",
+     "kind": "stateful",
+     "counter": 2,
+     "leaf": [
+      1,
+      252
+     ],
+     "sig_bytes": 580,
+     "sig_sha256": "cbad50778d4f28fd1386a61e34f328f2dc742be4b26e33cc72bed3c3e69c7b2b",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77155,
+     "msg": "after-backup-0",
+     "msg_hash": "4c9878323b55777d527523da33703d556a3e797085cccb9b88b53c2b69fc7e03",
+     "kind": "stateful",
+     "counter": 3,
+     "leaf": [
+      1,
+      251
+     ],
+     "sig_bytes": 596,
+     "sig_sha256": "4ac5967ca07879665b2fa9797cadc168e922b9296cd6fb9511173e389c4db4da",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77155,
+     "msg": "after-backup-1",
+     "msg_hash": "1b8b14e948990539be131f96b2c0ff84f2dbc0073f52bf655190eb097b57e31c",
+     "kind": "stateful",
+     "counter": 4,
+     "leaf": [
+      1,
+      250
+     ],
+     "sig_bytes": 612,
+     "sig_sha256": "1b5fa75b4b8875d105f2ce22a9f7d26246570ff64b510536f42ade8a0f074d84",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77155,
+     "msg": "after-backup-2",
+     "msg_hash": "c5374b20a53f3c30e2eded6b39e4b6649fe9251007ce209d18115f9d21e47a3f",
+     "kind": "stateful",
+     "counter": 5,
+     "leaf": [
+      1,
+      249
+     ],
+     "sig_bytes": 628,
+     "sig_sha256": "8132c1fa4934b682f7dbe4873387fd68b154e72e2a48dfd953d151035c03ff45",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77155,
+     "msg": "after-restore-0",
+     "msg_hash": "728da50fd895370d131e05673252cfbbc9cc115756c3f9ba23b575f8e9db0f8f",
+     "kind": "stateful",
+     "counter": 3,
+     "leaf": [
+      1,
+      251
+     ],
+     "sig_bytes": 596,
+     "sig_sha256": "0a3c7b49f3398c53cf4ff4e60379a0728815b6472d502a487aebedcb531b0024",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77155,
+     "msg": "after-restore-1",
+     "msg_hash": "f0b05494814c4f756f6e30de13455df9732250b6423d86e8fa6fd07b7f3c8c33",
+     "kind": "stateful",
+     "counter": 4,
+     "leaf": [
+      1,
+      250
+     ],
+     "sig_bytes": 612,
+     "sig_sha256": "69309089844d67fcb23ef2b9b68bf57accece878c58de133b7c427b22c103589",
+     "verified": true
+    }
+   ],
+   "refused": [],
+   "events": [
+    "primary before-backup-0: stateful ctr 0",
+    "primary before-backup-1: stateful ctr 1",
+    "primary before-backup-2: stateful ctr 2",
+    "primary after-backup-0: stateful ctr 3",
+    "primary after-backup-1: stateful ctr 4",
+    "primary after-backup-2: stateful ctr 5",
+    "primary after-restore-0: stateful ctr 3",
+    "primary after-restore-1: stateful ctr 4"
+   ],
+   "alerts": [],
+   "pids": {
+    "primary": 77155
+   },
+   "all_verified": true,
+   "stateful": 8,
+   "stateless": 0,
+   "chain_check": false,
+   "scenario": "c",
+   "case": "coordinator + signer counter restored, log regrown past the watermark",
+   "side": "without"
+  },
+  {
+   "run": "c2_with",
+   "reused_leaves": 0,
+   "reuse": [],
+   "signatures": [
+    {
+     "signer": "primary",
+     "pid": 77158,
+     "msg": "before-backup-0",
+     "msg_hash": "ce91eef43a2516b3176826c69956d650a91673e0f96be62812382132978c9cab",
+     "kind": "stateful",
+     "counter": 0,
+     "leaf": [
+      1,
+      254
+     ],
+     "sig_bytes": 548,
+     "sig_sha256": "87eb5ca86af28e4f3d82e14e6c9dde06cb59a9fa2bcd1edde581ffad98844f53",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77158,
+     "msg": "before-backup-1",
+     "msg_hash": "14e331c1854a593ae1f1002eaa883388c350ac3eb51708f2ae509bb60a2cf956",
+     "kind": "stateful",
+     "counter": 1,
+     "leaf": [
+      1,
+      253
+     ],
+     "sig_bytes": 564,
+     "sig_sha256": "e427ca2edef8aa1b4309ff5eb7ab7d37e448cc01a9add86fd18024c179dbd025",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77158,
+     "msg": "before-backup-2",
+     "msg_hash": "20772742440dd01c6e927b473d7cc240130bb943cd4cf2b35a5b4674e4c57e42",
+     "kind": "stateful",
+     "counter": 2,
+     "leaf": [
+      1,
+      252
+     ],
+     "sig_bytes": 580,
+     "sig_sha256": "3966a1d39261d8e9380b4fe0aad6283784c57f357c3a3f7c4a701c04b32693ab",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77158,
+     "msg": "after-backup-0",
+     "msg_hash": "27749397e02a4bccfcdca28a27bf53ed25bdfec7b49cf5c078e8001357c9cda3",
+     "kind": "stateful",
+     "counter": 3,
+     "leaf": [
+      1,
+      251
+     ],
+     "sig_bytes": 596,
+     "sig_sha256": "7d7797a830dc6537c894ab828bd85b5a71c1a320b74c1be48066599e7e722b80",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77158,
+     "msg": "after-backup-1",
+     "msg_hash": "bca35119659dfc57038373478b3c8eb2c7e9a77254552b8a940ad812ed3ba146",
+     "kind": "stateful",
+     "counter": 4,
+     "leaf": [
+      1,
+      250
+     ],
+     "sig_bytes": 612,
+     "sig_sha256": "4c23f84641eae2b657bf7814c578f67dea216a1d1fe9e0cbb4465516c3f7b830",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77158,
+     "msg": "after-backup-2",
+     "msg_hash": "0ca2fb64a5468dad4bc6fca88816aa4488b7d761ad0159dd023c7022f69db630",
+     "kind": "stateful",
+     "counter": 5,
+     "leaf": [
+      1,
+      249
+     ],
+     "sig_bytes": 628,
+     "sig_sha256": "f98af520cba2a0ae9ea00c6122f0ddafce6f7a85de72c958a11214bd042cff44",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77158,
+     "msg": "after-restore-0",
+     "msg_hash": "def000026986c262d1bd8ac2170eaee525e5da88140281c63962f381ad80ed73",
+     "kind": "stateless",
+     "counter": null,
+     "leaf": null,
+     "sig_bytes": 5777,
+     "sig_sha256": "bef7e464fb7ed4a2b0e723c2779b1cd649ef946159fb172526b67074ec7ecb49",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77158,
+     "msg": "after-restore-1",
+     "msg_hash": "0677fb23efc0d23f92c94c45fa0de672fc1092d221178dd2e90fc73fcc25468e",
+     "kind": "stateless",
+     "counter": null,
+     "leaf": null,
+     "sig_bytes": 5777,
+     "sig_sha256": "6589e273a1e8c322e88fb0b6604db76178702a739af482ec6c19ae66e92895e3",
+     "verified": true
+    }
+   ],
+   "refused": [],
+   "events": [
+    "primary before-backup-0: stateful ctr 0",
+    "primary before-backup-1: stateful ctr 1",
+    "primary before-backup-2: stateful ctr 2",
+    "primary after-backup-0: stateful ctr 3",
+    "primary after-backup-1: stateful ctr 4",
+    "primary after-backup-2: stateful ctr 5",
+    "primary after-restore-0: stateless",
+    "primary after-restore-1: stateless"
+   ],
+   "alerts": [
+    "COORDINATOR_ROLLBACK"
+   ],
+   "pids": {
+    "primary": 77158
+   },
+   "all_verified": true,
+   "stateful": 6,
+   "stateless": 2,
+   "chain_check": true,
+   "scenario": "c",
+   "case": "coordinator restored alone",
+   "side": "with"
+  },
+  {
+   "run": "c2_without",
+   "reused_leaves": 0,
+   "reuse": [],
+   "signatures": [
+    {
+     "signer": "primary",
+     "pid": 77157,
+     "msg": "before-backup-0",
+     "msg_hash": "17f7fc1207371f358afbf8d341afe83f3094d4eb29d5fc5599cc5f7354888853",
+     "kind": "stateful",
+     "counter": 0,
+     "leaf": [
+      1,
+      254
+     ],
+     "sig_bytes": 548,
+     "sig_sha256": "b3553853a496a6883636c07c829fdf91f7e9eabca621312e658d7292586a3dd6",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77157,
+     "msg": "before-backup-1",
+     "msg_hash": "e1f08fbda90a5cad6630ae4d1103080ae5f4f67321df0c8f4d53a14551e2d531",
+     "kind": "stateful",
+     "counter": 1,
+     "leaf": [
+      1,
+      253
+     ],
+     "sig_bytes": 564,
+     "sig_sha256": "e807d3925e7b5483c32158be6b80e2e801197176e5a2a5c3379aa0bc8bad9b85",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77157,
+     "msg": "before-backup-2",
+     "msg_hash": "d835551e331de3edb197188b2d469e2c43243bbaa86e16e24877bc38c22894ce",
+     "kind": "stateful",
+     "counter": 2,
+     "leaf": [
+      1,
+      252
+     ],
+     "sig_bytes": 580,
+     "sig_sha256": "c228c1087bed3bf4e122dc4bf2ec4ded4f6696354e0c6d43a0f7ac28ec10957d",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77157,
+     "msg": "after-backup-0",
+     "msg_hash": "c83a7fd585c673d70e851860d45f7698423517829ee60b75b52c1dabcddfa3f7",
+     "kind": "stateful",
+     "counter": 3,
+     "leaf": [
+      1,
+      251
+     ],
+     "sig_bytes": 596,
+     "sig_sha256": "5a0ec7a4d10019166c78a85cba10a2315075ca52dcc8b5e06a76a189ccaf80ef",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77157,
+     "msg": "after-backup-1",
+     "msg_hash": "be71ed53aa6015dd00a3657f426ec7af34964b59b2257d67e2c311212334901a",
+     "kind": "stateful",
+     "counter": 4,
+     "leaf": [
+      1,
+      250
+     ],
+     "sig_bytes": 612,
+     "sig_sha256": "5545ab83ec782bce9932e936056b92f96060c003e359930f794f9768eed66b08",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77157,
+     "msg": "after-backup-2",
+     "msg_hash": "1246c4c6accb267b063fb593a5c622be934ed9795af7b0492703930a452094af",
+     "kind": "stateful",
+     "counter": 5,
+     "leaf": [
+      1,
+      249
+     ],
+     "sig_bytes": 628,
+     "sig_sha256": "6a5f8f9461be9dfdd52ca9e86b9488f057e35d656dfa02d3a34893efc31efabd",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77157,
+     "msg": "after-restore-0",
+     "msg_hash": "ca0d06250ac6763ffffc117a14b7ede7c3539208ddc4c03fe7f26b9329511893",
+     "kind": "stateless",
+     "counter": null,
+     "leaf": null,
+     "sig_bytes": 5777,
+     "sig_sha256": "c7c1a81ecc422bd50647299bdd0e8cf1cfa13ebb3b8a269db9abeda12d0e272d",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77157,
+     "msg": "after-restore-1",
+     "msg_hash": "34402206f41053634d09379ca4ed15d895fc8084f119c0006b8f0eaa6d2c87f6",
+     "kind": "stateless",
+     "counter": null,
+     "leaf": null,
+     "sig_bytes": 5777,
+     "sig_sha256": "8fb0b44c9f2497ea2e3e775c6b5f7f1aa8949b5f32c50ee067d61abe02429385",
+     "verified": true
+    }
+   ],
+   "refused": [],
+   "events": [
+    "primary before-backup-0: stateful ctr 0",
+    "primary before-backup-1: stateful ctr 1",
+    "primary before-backup-2: stateful ctr 2",
+    "primary after-backup-0: stateful ctr 3",
+    "primary after-backup-1: stateful ctr 4",
+    "primary after-backup-2: stateful ctr 5",
+    "primary after-restore-0: stateless",
+    "primary after-restore-1: stateless"
+   ],
+   "alerts": [
+    "RESTORE_SUSPECTED"
+   ],
+   "pids": {
+    "primary": 77157
+   },
+   "all_verified": true,
+   "stateful": 6,
+   "stateless": 2,
+   "chain_check": false,
+   "scenario": "c",
+   "case": "coordinator restored alone",
+   "side": "without"
+  },
+  {
+   "run": "c3_with",
+   "reused_leaves": 2,
+   "reuse": [
+    {
+     "leaf_index_height": [
+      1,
+      250
+     ],
+     "counters": [
+      4
+     ],
+     "signers": [
+      [
+       "primary",
+       77160,
+       "after-backup-1"
+      ],
+      [
+       "primary",
+       77160,
+       "after-restore-1"
+      ]
+     ],
+     "all_verified": true
+    },
+    {
+     "leaf_index_height": [
+      1,
+      251
+     ],
+     "counters": [
+      3
+     ],
+     "signers": [
+      [
+       "primary",
+       77160,
+       "after-backup-0"
+      ],
+      [
+       "primary",
+       77160,
+       "after-restore-0"
+      ]
+     ],
+     "all_verified": true
+    }
+   ],
+   "signatures": [
+    {
+     "signer": "primary",
+     "pid": 77160,
+     "msg": "before-backup-0",
+     "msg_hash": "f1a2af8aaf69f5f7ddea4d5b4ffce593be9c6dc0917549c2aa1b6d649f7af7d1",
+     "kind": "stateful",
+     "counter": 0,
+     "leaf": [
+      1,
+      254
+     ],
+     "sig_bytes": 548,
+     "sig_sha256": "c07357c942ef0adb290c31bb0790990f5c6c8f93dac22f5683e65748353d35fb",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77160,
+     "msg": "before-backup-1",
+     "msg_hash": "e41696374d9f2050096301365ad2f6c0e65b304d53ff4c63d891da0aa94ba3ff",
+     "kind": "stateful",
+     "counter": 1,
+     "leaf": [
+      1,
+      253
+     ],
+     "sig_bytes": 564,
+     "sig_sha256": "bd6392b8e7c79de02b6221cfc38813a08fc12b7e0619d98f366af03f12f90f74",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77160,
+     "msg": "before-backup-2",
+     "msg_hash": "b88243ba42378ef78eaf798830d68152dabe8f0b83844b6801d14105c8111f56",
+     "kind": "stateful",
+     "counter": 2,
+     "leaf": [
+      1,
+      252
+     ],
+     "sig_bytes": 580,
+     "sig_sha256": "0ef079073bdf3b2481b01dbc08505b08e4c2f2cd191539ac12f014d8144f290d",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77160,
+     "msg": "after-backup-0",
+     "msg_hash": "5abc365398ec502b50df2b7647185a4a8df2bbcff9c156d045ac755f1df63cdf",
+     "kind": "stateful",
+     "counter": 3,
+     "leaf": [
+      1,
+      251
+     ],
+     "sig_bytes": 596,
+     "sig_sha256": "81f6dbccae9f1523c05f09481faa03aeaec3507b25b7450693367a48c49bb755",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77160,
+     "msg": "after-backup-1",
+     "msg_hash": "5f4868c042b424cc90191a5b19617566d28c12a0d49cae7e8f9abb9d6fe6211e",
+     "kind": "stateful",
+     "counter": 4,
+     "leaf": [
+      1,
+      250
+     ],
+     "sig_bytes": 612,
+     "sig_sha256": "e8b33d3aa704273900647a3a1aee6c03e7cb429fe073d69f1d77a5facc54be78",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77160,
+     "msg": "after-backup-2",
+     "msg_hash": "fdbf7d943cb55a70cd009bf7023c79d19661063cfb0d26c3ae2bd586a8745620",
+     "kind": "stateful",
+     "counter": 5,
+     "leaf": [
+      1,
+      249
+     ],
+     "sig_bytes": 628,
+     "sig_sha256": "dfc26181eb30302e966ac9d350b35b21384f4ed0e73399c9585dae0ceb820dd0",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77160,
+     "msg": "after-restore-0",
+     "msg_hash": "3bbe16394eaa732ab6602e20f9233a9c139b15a2b62564090eee981017724f9d",
+     "kind": "stateful",
+     "counter": 3,
+     "leaf": [
+      1,
+      251
+     ],
+     "sig_bytes": 596,
+     "sig_sha256": "27e60ead035771d1b173eee958954eecc14bd80c33762c687527429a3e2b3d49",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77160,
+     "msg": "after-restore-1",
+     "msg_hash": "079a6ce036cb4a108e171a2a6081dbf05406f50913147777954c6a66ecd53c85",
+     "kind": "stateful",
+     "counter": 4,
+     "leaf": [
+      1,
+      250
+     ],
+     "sig_bytes": 612,
+     "sig_sha256": "86c4ad44ccd8726645bcbe550e131a5ee50186c67a4696c358f95ad38f287191",
+     "verified": true
+    }
+   ],
+   "refused": [],
+   "events": [
+    "primary before-backup-0: stateful ctr 0",
+    "primary before-backup-1: stateful ctr 1",
+    "primary before-backup-2: stateful ctr 2",
+    "primary after-backup-0: stateful ctr 3",
+    "primary after-backup-1: stateful ctr 4",
+    "primary after-backup-2: stateful ctr 5",
+    "primary after-restore-0: stateful ctr 3",
+    "primary after-restore-1: stateful ctr 4"
+   ],
+   "alerts": [],
+   "pids": {
+    "primary": 77160
+   },
+   "all_verified": true,
+   "stateful": 8,
+   "stateless": 0,
+   "chain_check": true,
+   "scenario": "c",
+   "case": "LIMIT: coordinator, counter and watermark all restored",
+   "side": "with"
+  },
+  {
+   "run": "c3_without",
+   "reused_leaves": 2,
+   "reuse": [
+    {
+     "leaf_index_height": [
+      1,
+      250
+     ],
+     "counters": [
+      4
+     ],
+     "signers": [
+      [
+       "primary",
+       77159,
+       "after-backup-1"
+      ],
+      [
+       "primary",
+       77159,
+       "after-restore-1"
+      ]
+     ],
+     "all_verified": true
+    },
+    {
+     "leaf_index_height": [
+      1,
+      251
+     ],
+     "counters": [
+      3
+     ],
+     "signers": [
+      [
+       "primary",
+       77159,
+       "after-backup-0"
+      ],
+      [
+       "primary",
+       77159,
+       "after-restore-0"
+      ]
+     ],
+     "all_verified": true
+    }
+   ],
+   "signatures": [
+    {
+     "signer": "primary",
+     "pid": 77159,
+     "msg": "before-backup-0",
+     "msg_hash": "4c9771b64361c5e9fe7397d3e393987438b685ef905fa466b07112811a080c15",
+     "kind": "stateful",
+     "counter": 0,
+     "leaf": [
+      1,
+      254
+     ],
+     "sig_bytes": 548,
+     "sig_sha256": "5f2aab7ecd72fd534b4e2013efb0ccdd8ed59f525fed173daab20f64ed442660",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77159,
+     "msg": "before-backup-1",
+     "msg_hash": "74d110ee35b7139e6697dbfc07dce58bdf8ef9689b21dc24f409c8c6b4f10f6f",
+     "kind": "stateful",
+     "counter": 1,
+     "leaf": [
+      1,
+      253
+     ],
+     "sig_bytes": 564,
+     "sig_sha256": "183fed2103452f5b0e3c099aea15fe0f71cea807bb7ecf7922e041badb0d7150",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77159,
+     "msg": "before-backup-2",
+     "msg_hash": "2aed090c7fd92322cf3f1400565640f43b204bd9f44dce718be823df28462fb1",
+     "kind": "stateful",
+     "counter": 2,
+     "leaf": [
+      1,
+      252
+     ],
+     "sig_bytes": 580,
+     "sig_sha256": "d1d161934157497754052555e347b96ed188c12d05b2303318d1570f35324ce9",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77159,
+     "msg": "after-backup-0",
+     "msg_hash": "7f8890d2ac68c7e7b80c7adb6393236115cce087b6eacfe7f60a7ee4ba73e5d9",
+     "kind": "stateful",
+     "counter": 3,
+     "leaf": [
+      1,
+      251
+     ],
+     "sig_bytes": 596,
+     "sig_sha256": "b5c311654b8e57917a81d3ac626e4decfa19d27d1959fe4e9e4e31ec4a971c68",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77159,
+     "msg": "after-backup-1",
+     "msg_hash": "ae183f5f4caf2c7b988251df2b7a438d423d25d0171ddd829d899ca5d7318101",
+     "kind": "stateful",
+     "counter": 4,
+     "leaf": [
+      1,
+      250
+     ],
+     "sig_bytes": 612,
+     "sig_sha256": "53f2e403be8c6fea67ee5b11d8cabfdac932531799474609f178b7786fb5fa36",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77159,
+     "msg": "after-backup-2",
+     "msg_hash": "63ef215aa7f1d8d2a8e242273d08f1661d4125237c8b792dbafbd21ca2634444",
+     "kind": "stateful",
+     "counter": 5,
+     "leaf": [
+      1,
+      249
+     ],
+     "sig_bytes": 628,
+     "sig_sha256": "7b7a329f9f82c626554e4c94484a7c7a9a989d1d041c24c8e4ac229706b29b3a",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77159,
+     "msg": "after-restore-0",
+     "msg_hash": "f0f720677093865f1c7740dd02a65f09755e996af14f42922625c750f346f408",
+     "kind": "stateful",
+     "counter": 3,
+     "leaf": [
+      1,
+      251
+     ],
+     "sig_bytes": 596,
+     "sig_sha256": "18b1647e3d28bdbe3c86bbf970bb53b6a3f0f20d290b414b284f2d41d0dbfcbd",
+     "verified": true
+    },
+    {
+     "signer": "primary",
+     "pid": 77159,
+     "msg": "after-restore-1",
+     "msg_hash": "f040ec6de5853632c0b1e66eedfe692fe0fef18584ab736c1db4d9fab18ab778",
+     "kind": "stateful",
+     "counter": 4,
+     "leaf": [
+      1,
+      250
+     ],
+     "sig_bytes": 612,
+     "sig_sha256": "9d24cc50024af9d583057b069385d4fbb740bd7dd10b1bb27ac773634c2d3b5d",
+     "verified": true
+    }
+   ],
+   "refused": [],
+   "events": [
+    "primary before-backup-0: stateful ctr 0",
+    "primary before-backup-1: stateful ctr 1",
+    "primary before-backup-2: stateful ctr 2",
+    "primary after-backup-0: stateful ctr 3",
+    "primary after-backup-1: stateful ctr 4",
+    "primary after-backup-2: stateful ctr 5",
+    "primary after-restore-0: stateful ctr 3",
+    "primary after-restore-1: stateful ctr 4"
+   ],
+   "alerts": [],
+   "pids": {
+    "primary": 77159
+   },
+   "all_verified": true,
+   "stateful": 8,
+   "stateless": 0,
+   "chain_check": false,
+   "scenario": "c",
+   "case": "LIMIT: coordinator, counter and watermark all restored",
+   "side": "without"
+  }
+ ]
+}
