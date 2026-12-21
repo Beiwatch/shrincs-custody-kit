@@ -133,7 +133,8 @@ None of the ideas here is new. Their need for stateful hash-based signatures is 
   <https://csrc.nist.gov/pubs/journal/2025/07/turning-hash-based-signatures-into-distributed-sig/final>.
   It splits an LMS/XMSS key among multiple trustees, so that one-time-key reuse would need
   several of them to fail the same way.
-- The SHRINCS specification's own "On Managing State" rules (bip-XXXX L2974-3000) are what
+- The SHRINCS specification's own "On Managing State" rules (bip-XXXX L2974-3000 at the
+  older pin `7bfbd444`; BIP 363 L2998-3023 at `0e04c857`) are what
   the guard enforces.
 
 **This work's contribution is applying these ideas to SHRINCS custody on SHRINCSnet.** That
