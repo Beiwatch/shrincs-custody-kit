@@ -105,6 +105,12 @@ All spec lines are from the pinned review baseline **PIN-R4-bip**: `SHRINCS/bips
 `bip-XXXX/docs/state.md` (SHA-256 `bc3e2da0…eb641`) is at the same commit. Each line was
 re-read at that commit for this table.
 
+This is an older pin. The current draft is BIP 363 (`bip-0363.md`), pinned for the kit at
+[`0e04c857`](https://github.com/SHRINCS/bips/blob/0e04c857ad30c1fd26f7875e1981f64cf35f0c91/bip-0363.md),
+where "On Managing State" is L2998-3023 and the same rules appear at L3012-3023
+(backup/restore/export L3012-3014, concurrency L3015, increment before signing L3016,
+exhaustion L3017, stateless-only without correct state L3023).
+
 | Line | What it says (paraphrased) | Guard behaviour |
 |---|---|---|
 | bip-XXXX.md L2981 | The counter "must never decrement" | The coordinator only ever moves it forward. `register_key` refuses an existing key, so state is never reset. |
