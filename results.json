@@ -51,7 +51,7 @@
   },
   "PASS_spec_signer": true,
   "FAIL_naive": true,
-  "seconds": 1.8
+  "seconds": 2.4
  },
  "s2_failover": {
   "cases": {
@@ -463,7 +463,7 @@
    }
   },
   "RACE_REPRODUCED": true,
-  "seconds": 6.5
+  "seconds": 4.8
  },
  "s7_failover_exhaustion": {
   "tree": "UXMSS depth 3 (4 stateful leaves), all used by the primary",

@@ -1,5 +1,23 @@
 # SHRINCS custody stress-test kit
 
+## At a glance
+
+| | |
+|---|---|
+| **Proposed** (not active on Bitcoin) | [SHRINCS](https://github.com/SHRINCS/bips/blob/0e04c857ad30c1fd26f7875e1981f64cf35f0c91/bip-0363.md) is BIP 363, a **draft** signature scheme designed for post-quantum resistance (Status: Draft, L11). It specifies the scheme, not its activation. Waystone, which would let Bitcoin outputs use it, is an unactivated draft proposal. |
+| **Tested here** | Counter-handling custody scenarios on a simulation model of the SHRINCS stateful path (`s1`-`s8`). [State Guard](state-guard/), a prototype that refuses the stateful path when state is doubtful, in simulation and then [on the real SHRINCS reference signer](state-guard-real/), including three confirmed spends on SHRINCSnet, a test network. |
+| **Still unverified before real funds** | Byte-compatibility of the simulation model with the spec (it isn't). Published SHRINCS test vectors (not run). The pinned wallet implementations (read, not built or run). Any deployment of replicated counters or split counter ranges (modeled scenarios only). Restoring a wallet from its documented backup and spending from it. An audit. Activation on Bitcoin. |
+
+See [Evidence](#evidence) for what each result rests on, and
+[How it works, and its limits](#how-it-works-and-its-limits).
+
+**Spec pin.** Sizes and state rules in this revision are checked against the
+[BIP 363 draft at `SHRINCS/bips` `0e04c857`](https://github.com/SHRINCS/bips/blob/0e04c857ad30c1fd26f7875e1981f64cf35f0c91/bip-0363.md).
+Earlier references used older pins, and their line numbers differ: State Guard cites
+`bip-XXXX.md` at `7bfbd444` ("On Managing State" was L2974-3000 there; it is L2998-3023 at
+`0e04c857`), and the scenarios below cite `SHRINCS.md` at `shrincs-bip` `aba7b302` /
+`4a01ad55`.
+
 An open test suite for post-quantum custody scenarios with
 [SHRINCS](https://github.com/SHRINCS/shrincs-bip). SHRINCS is a hash-based signature
 scheme proposed for Bitcoin. Its compact signatures come from a **stateful** path: every
@@ -43,6 +61,26 @@ The full output is written to `results.json`. Temporary state files are created 
     step makes the same system call as the cited source line, on your own filesystem. The
     wallet code itself is not executed.
 - **Results are for the stated commits only.** Later versions may differ.
+- **The stateless component uses FIPS 205 (SLH-DSA) algorithms with a non-standard
+  parameter set** (BIP 363 L192-195). It is not one of the standardized SLH-DSA parameter
+  sets.
+- **Replicated counters and split counter ranges are modeled scenarios, not established
+  compliant deployments.** Scenarios 2, 3 and 7 show what happens under these patterns in
+  the model. The draft forbids backing up, restoring, exporting or importing counters, and
+  forbids concurrent signing (BIP 363 L3012-3015). Whether a given replicated or
+  range-split design meets those rules has to be argued for that design.
+- **Stateful signature size is a range.** It runs from 548 to 4,615 bytes (BIP 363 L88,
+  L462-463). An unbalanced tree grows with each use, while a balanced tree gives larger
+  constant-size signatures (L62-63). The SHRINCSnet reference code at `b3f02cbb` uses a
+  64-bit leaf index (maximum 4,619 bytes), while the pinned draft uses 32 bits (L433).
+- **What the draft requires of a stateful signer** ("On Managing State", L2998-3023):
+  persist the counter advance before computing a stateful signature (L3016), record
+  exhaustion before using the last counter (L3017), never sign concurrently (L3015), and
+  sign only on the stateless path if correct state is not available (L3023).
+- **"Safe after a restore" means only that stateless signing doesn't depend on the old
+  counter.** It does not mean a seed alone recovers a wallet. A restore also needs the
+  original spending policy: the SHRINCS tree parameters and any co-signers. Check that the
+  rebuilt locking script matches before relying on it.
 
 ## The eight scenarios
 
@@ -88,6 +126,27 @@ Run on the code in this repository.
 | S8: bare counter, `K_B` (`ctr=1`) overwrites `K_A` (`ctr=5`) | 4 leaves reused (counters 1-4; sample leaf per-try odds 2^-36.7) |
 | S8: bare or monotonic-only counter, `K_A` (`ctr=5` or exhausted) overwrites `K_B` (`ctr=1`) | 0 reused, 4 leaves silently skipped (or premature stateless fallback when `K_A` is exhausted) |
 | S8: key-bound `{key_id, ctr}` store (mismatched sync, untagged record, or swapped file on disk) | all cross-key/untagged syncs rejected; swapped file refused (`stateless-refused`); 0 reused, 0 skipped |
+
+## Evidence
+
+What each result rests on. "Simulated" results use a model, "test vectors" means
+published SHRINCS vectors, and "spends" are real transactions on SHRINCSnet, a SHRINCS
+test network (not Bitcoin mainnet, test coins only). Python 3.9.6.
+
+| Kind | What | Spec pin | Software | Result |
+|---|---|---|---|---|
+| Simulated | Scenarios `s1`-`s8` (this folder) | `SHRINCS.md` at `shrincs-bip` `aba7b302` / `4a01ad55` | This kit's structural model (not byte-compatible) | See [Results](#results) |
+| Simulated | [State Guard](state-guard/) `s1`-`s9`, before/after | `bip-XXXX.md` at `SHRINCS/bips` `7bfbd444` | This kit's model | Reuse eliminated in every scenario except the documented everything-restored-at-once limit |
+| Real signatures, offline | [State Guard on the real signer](state-guard-real/): failover, local restore, coordinator restore | BIP 363 draft (code at `b3f02cbb`) | Reference SHRINCS code, `shrincsnet/bitcoin-dev` `b3f02cbb` (test framework) | 93 of 93 signatures verified by the reference verifier; reuse 10 without the guard, 0 with it (plus the same limit case) |
+| Published test vectors | — | — | — | **Not run.** No published SHRINCS test-vector passes are claimed. |
+| Spend | tx1 [`9c39171c…e0fb`](https://mempool.shrincsnet.com/tx/9c39171cfe192f8e065fd884c14919219773a39df3a707c22acc4fc0bc83e0fb), stateful, counter 0, 1 in / 1 out | as above | `b3f02cbb`, `real_signer.py` | Confirmed, block 6575. 255 vB (weight 1,017) |
+| Spend | tx2 [`00fa0a16…ae0b`](https://mempool.shrincsnet.com/tx/00fa0a1691174b7dbb15e40042c8bc12270534eb7ed71e2dce74a3036a5fae0b), stateful through State Guard, counter 0, 1 in / 2 out | as above | `b3f02cbb`, `guard_real.py` | Confirmed, block 6852. 298 vB (weight 1,189); 548 B signature |
+| Spend | tx3 [`fec0d42d…bf86`](https://mempool.shrincsnet.com/tx/fec0d42da5f69aee246a4bac078e202170853ecb197556c6eaeb3816f9c9bf86), stateless after failover, 1 in / 1 out | as above | `b3f02cbb`, `guard_real.py` | Confirmed, block 6855. 1,562 vB (weight 6,246); 5,777 B signature |
+
+All three spends use a two-leaf P2MR tree, because SHRINCSnet treats a single-leaf tree of
+this leaf version as anyone-can-spend. That, an explicit hash-type byte and the output
+count explain the difference from the single-leaf estimates on the
+[Waystone page](index.html): see its whole-transaction section.
 
 Stateful signature budgets go fast at custody volumes. At 10,000 signatures a day, a
 2^16-leaf tree lasts about 6.6 days and a 2^20-leaf tree about 105 days. The stateless

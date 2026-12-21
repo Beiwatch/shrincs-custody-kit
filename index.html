@@ -7,64 +7,130 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#f2f2f2);--soft:light-dark(#555,#a9b0bb);--line:light-dark(#e6e6e6,#262b33);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#f2f2f2);--soft:light-dark(#555,#a9b0bb);--line:light-dark(#e6e6e6,#262b33);--panel:light-dark(#f6f7f9,#161a21);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-weight:800;line-height:1.05;margin:0}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0}
 main{max-width:1240px;margin:0 auto;padding:28px 20px 48px}
+a{color:var(--blue)}
+code{font-size:.92em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<main>
-<style>
 .rail{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--amber) 0 25%,var(--blue) 25% 50%,var(--red) 50% 75%,var(--green) 75%);margin-bottom:22px}
-h1{font-size:clamp(30px,4.6vw,48px);margin-bottom:10px}
-.sub{color:var(--soft);margin:0 0 22px;max-width:62ch}
-.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:26px}
+h1{font-size:clamp(28px,4.2vw,44px);margin-bottom:10px}
+.sub{color:var(--soft);margin:0 0 18px;max-width:70ch}
+.status{border:2px solid var(--amber);border-radius:14px;padding:14px 18px;margin:0 0 26px;max-width:90ch}
+.status h2{font-size:18px;margin-bottom:6px}
+.status ul{margin:0;padding-left:18px}
+.status li{margin-bottom:6px}
+section{margin-top:38px}
+section>h2{font-size:clamp(22px,3vw,28px);margin-bottom:8px}
+.lead{color:var(--soft);margin:0 0 16px;max-width:82ch}
+.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:20px}
 label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
 input{font:16px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:150px}
 .chk{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink)}
 .chk input{width:22px;height:22px;min-height:0}
 input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-</style>
-<div class="rail" aria-hidden="true"></div>
-<h1>Waystone gives custodians three key choices. The quantum-safe ones cost about 3 to 30 times more per spend.</h1>
-<p class="sub">Waystone, the Bitcoin cryptography upgrade proposal posted 17 Dec 2026, lets each spending branch use a bigger elliptic curve, the hash-based SHRINCS, or both. Here's what each costs and what it asks of you.</p>
-<form class="ctl" onsubmit="return false">
-  <label>Fee rate (sat/vB)<input id="rate" type="number" min="0" step="1" value="5"></label>
-  <label>Inputs signed per spend<input id="inp" type="number" min="1" step="1" value="1"></label>
-  <label class="chk"><input id="k1" type="checkbox"> Add today's secp256k1 key too</label>
-</form>
-
-<style>
 .opts{display:grid;gap:16px}
 .opt{border:2px solid var(--line);border-left-width:10px;border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr);gap:18px;align-items:center}
 @media(max-width:760px){.opt{grid-template-columns:minmax(0,1fr)}}
-.opt h2{font-size:22px;margin-bottom:4px}
+.opt h3{font-size:22px;margin-bottom:4px}
 .tag{font-size:14px;color:var(--soft);margin:0}
-.track{background:var(--line);height:26px;border-radius:6px;overflow:hidden}
-.fill{height:100%;border-radius:6px;transition:width .3s}
+.track{background:var(--line);height:26px;border-radius:6px;overflow:hidden;position:relative}
+.fill{position:absolute;top:0;bottom:0;left:0;border-radius:6px;transition:width .3s}
+.range{position:absolute;top:0;bottom:0;border-radius:0 6px 6px 0;opacity:.35;transition:all .3s}
 .nums{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:15px}
 .nums b{font-size:20px}
 ul.req{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--soft)}
-</style>
-<div class="opts" id="opts"></div>
-
-<style>
-.foot{margin-top:34px;font-size:14px;color:var(--soft);max-width:82ch}
-.foot h2{font-size:20px;color:var(--ink);margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto;border:2px solid var(--line);border-radius:14px;padding:4px 8px}
+.note{font-size:14px;color:var(--soft);max-width:90ch}
+.pol{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.card{border:2px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--panel)}
+.card h3{font-size:20px;margin-bottom:6px}
+.card pre{margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);overflow-x:auto;font-size:14px}
+.route{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.flag{flex:none;font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px;color:#fff}
+.bad{background:var(--red)}.ok{background:var(--green)}
+.foot{font-size:14px;color:var(--soft);max-width:90ch}
 .foot li{margin-bottom:6px}
 </style>
-<section class="foot">
-<h2>Where the numbers come from</h2>
+</head>
+<body>
+<main>
+<div class="rail" aria-hidden="true"></div>
+<h1>Waystone gives custodians three key choices. Here is what each one costs in bytes, and what it asks of you.</h1>
+<p class="sub">Waystone, the Bitcoin cryptography upgrade proposal posted 17 Dec 2026, lets each spending branch use a bigger elliptic curve (P-521), the hash-based SHRINCS, or both.</p>
+
+<div class="status" role="note">
+<h2>Read this first</h2>
 <ul>
-<li>Key and signature sizes: the Waystone proposal on Delving Bitcoin, 17 Dec 2026, and the SHRINCS spec (P-521 66 B key / 131 B signature; SHRINCS 48 B key, 548–4,619 B stateful, 5,777 B stateless). Stateful size shown at its smallest, 548 B; it grows with each use.</li>
-<li>secp256k1 add-on: BIP-340 sizes, 32 B key and 64 B signature.</li>
-<li>Fees count only keys and signatures, at the witness discount (4 bytes = 1 vB). Scripts and Merkle paths add a little more to every option.</li>
-<li>Stateful burdens: pinned SHRINCS spec and answered shrincs.review findings (fee bumps and failed rounds use up signatures).</li>
-<li>Waystone is a proposal, not a Bitcoin rule. Sizes and options may change.</li>
+<li><b>Nothing here is active on Bitcoin.</b> Waystone is an unactivated draft proposal (<a href="https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/1">Delving Bitcoin</a>). <a href="https://github.com/SHRINCS/bips/blob/0e04c857ad30c1fd26f7875e1981f64cf35f0c91/bip-0363.md#L11">BIP 363</a> (Status: Draft) specifies a draft signature scheme, SHRINCS. It does not activate anything.</li>
+<li><b>SHRINCS is designed for post-quantum resistance.</b> It is a hash-based scheme targeting NIST category 1 (BIP 363 L21-24). <b>P-521</b>, alone or together with today's secp256k1, is a <b>classical hedge, not post-quantum protection</b>: a large enough quantum computer breaks every elliptic curve.</li>
+<li><b>An output is only as strong as its weakest spending route.</b> A <b>separate</b> SHRINCS recovery branch does not protect an output that can still be spent through an elliptic-curve-only branch: if that branch's keys are exposed and the curve is broken, an attacker spends through it. A <b>hybrid</b> that requires <b>both</b> signatures on the <b>same</b> branch has no such route. See <a href="#policy">OR versus AND</a> below.</li>
+</ul>
+</div>
+
+<section aria-labelledby="calc-h">
+<h2 id="calc-h">Key and signature bytes relative to P-521</h2>
+<p class="lead">Only the public key and signature are counted here. Transaction overhead, script encoding, the key-type byte, witness framing and the control block are left out, and they are the same order of size for every option. For whole transactions, see <a href="#tx">the next section</a>. The bar shows each option's smallest size; the lighter extension shows how far a stateful signature can grow.</p>
+<form class="ctl" onsubmit="return false">
+  <label class="chk"><input id="k1" type="checkbox"> Add today's secp256k1 key and signature too (32 B + 64 B)</label>
+</form>
+<div class="opts" id="opts"></div>
+</section>
+
+<section id="tx" aria-labelledby="tx-h">
+<h2 id="tx-h">Whole transactions: an illustration, not a multiplier</h2>
+<p class="lead">Fees depend on the whole transaction, not just the signature. The first four rows are rounded estimates for one input, two outputs with 34-byte scripts, a single-leaf policy and no annex or explicit sighash byte, from <a href="https://github.com/Beiwatch/shrincs-custody-kit/issues/1">issue #1</a> by hotpixelgroup (BIP 141 weight rules). The last two rows are real transactions we made and confirmed on SHRINCSnet, a test network. Other shapes give other numbers; don't read any ratio here as a universal fee multiplier.</p>
+<form class="ctl" onsubmit="return false">
+  <label>Fee rate (sat/vB)<input id="rate" type="number" min="0" step="1" value="5"></label>
+</form>
+<div class="tbl"><table>
+<thead><tr><th scope="col">Spend</th><th scope="col">Source</th><th scope="col" class="n">Size (vB)</th><th scope="col" class="n">Fee (sats)</th></tr></thead>
+<tbody id="txrows"></tbody>
+</table></div>
+<p class="note">Why our measured spends differ from the estimates: SHRINCSnet treats a single-leaf tree of this leaf version as anyone-can-spend, so our outputs use a two-leaf tree. The extra Merkle branch hash makes the control block 33 bytes instead of 1 (+8 vB). Our spends also carry an explicit hash-type byte (+1 byte), and tx3 has one output instead of two (−43 vB). With those taken out, the measured weights give exactly 289 vB and 1,597 vB. A stateful signature from an unbalanced tree also grows with each use: tx2 used the very first counter, so it is the smallest possible stateful spend.</p>
+</section>
+
+<section id="policy" aria-labelledby="pol-h">
+<h2 id="pol-h">Spending policy: "ECC OR SHRINCS" versus "ECC AND SHRINCS"</h2>
+<p class="lead">Check the full policy of every output, not just the branch you plan to use. Any route that elliptic-curve signatures alone can satisfy is flagged in red: it gives no post-quantum protection, whatever the other branches hold.</p>
+<div class="pol">
+<div class="card">
+<h3>ECC OR SHRINCS (separate recovery branch)</h3>
+<pre>or( pk_p521(A),
+    pk_shrincs(R) )</pre>
+<div class="route"><span class="flag bad">ECC ONLY</span><span>Branch 1: a P-521 signature from A spends the output. Once a quantum computer can break P-521 and A's public key is known, an attacker can spend here, and the SHRINCS branch does not stop them.</span></div>
+<div class="route"><span class="flag ok">SHRINCS</span><span>Branch 2: a SHRINCS signature from R spends the output.</span></div>
+<p class="note">Cheap day to day (P-521 only), but protected only against classical attackers.</p>
+</div>
+<div class="card">
+<h3>ECC AND SHRINCS (hybrid on one branch)</h3>
+<pre>and( pk_p521(A),
+     pk_shrincs(S) )</pre>
+<div class="route"><span class="flag ok">BOTH</span><span>Only route: needs a P-521 signature from A <b>and</b> a SHRINCS signature from S on the same branch. Breaking the curve alone is not enough. No route can be satisfied with elliptic-curve signatures alone.</span></div>
+<p class="note">Larger on every spend (both signatures), and S needs the SHRINCS state discipline below if it signs on the stateful path.</p>
+</div>
+</div>
+<p class="note">Notation is illustrative, not Waystone's script syntax. Adding secp256k1 to either policy doesn't change the flags: it is also an elliptic curve.</p>
+</section>
+
+<section aria-labelledby="src-h">
+<h2 id="src-h">Where the numbers and rules come from</h2>
+<ul class="foot">
+<li>SHRINCS sizes: <a href="https://github.com/SHRINCS/bips/blob/0e04c857ad30c1fd26f7875e1981f64cf35f0c91/bip-0363.md">BIP 363 draft pinned at 0e04c857</a>. Public key 48 B. Stateful signature 548–4,615 B (L88, L462-463). Stateless 5,777 B (L89, L481).</li>
+<li><b>Stateful size is a range, not a fixed growth.</b> An unbalanced tree (UXMSS) starts at 548 B and grows with each signature. A balanced tree (BXMSS) gives larger but constant-size signatures (L62-63). Other shapes are possible (L353). The SHRINCSnet reference code we signed with (shrincsnet/bitcoin-dev b3f02cbb) uses a 64-bit leaf index, which allows 4,619 B. The pinned draft limits it to 32 bits (L433), which gives 4,615 B.</li>
+<li>State rules, from "On Managing State" (L2998-3023): persist the counter advance <i>before</i> computing a stateful signature (L3016); record exhaustion before using the last counter (L3017); no concurrent signing (L3015); never back up, restore, export or import counters (L3012-3014); if correct state is not available, sign only on the stateless path (L3023).</li>
+<li>The stateless part of SHRINCS uses FIPS 205 (SLH-DSA) algorithms with a non-standard parameter set (L192-195).</li>
+<li>P-521 66 B key / 131 B signature: the Waystone proposal on Delving Bitcoin, 17 Dec 2026. secp256k1: BIP 340, 32 B key and 64 B signature.</li>
+<li>Measured spends: SHRINCSnet transactions <a href="https://mempool.shrincsnet.com/tx/00fa0a1691174b7dbb15e40042c8bc12270534eb7ed71e2dce74a3036a5fae0b">00fa0a16…ae0b</a> and <a href="https://mempool.shrincsnet.com/tx/fec0d42da5f69aee246a4bac078e202170853ecb197556c6eaeb3816f9c9bf86">fec0d42d…bf86</a>, signed with the reference code and accepted by the network. A test network, test coins only.</li>
+<li>Stateful burdens (fee bumps and failed rounds use up signatures): answered shrincs.review findings.</li>
+<li>Waystone and BIP 363 are drafts. Sizes and options may change.</li>
 </ul>
 </section>
 </main>
@@ -72,27 +138,41 @@ ul.req{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--soft)}
 <script>
 {
 const $=i=>document.getElementById(i);
+const P521=66+131;
 const opts=[
- {n:"secp521r1 (P-521)",c:"var(--amber)",tag:"A larger elliptic curve. Buys time against quantum computers; not quantum-proof.",k:66,s:131,
-  req:["No signing state to manage","Same habits as today's keys","Long-term safety rests on one curve holding up"]},
- {n:"SHRINCS, stateful",c:"var(--blue)",tag:"Hash-based and quantum-safe, smallest when you track a counter.",k:48,s:548,
-  req:["One active signer per key, never cloned or restored from backup","Fee bumps and failed rounds use up signatures","Signatures grow with each use; plan for running out"]},
- {n:"SHRINCS, stateless",c:"var(--red)",tag:"Hash-based and quantum-safe, no counter, biggest signatures.",k:48,s:5777,
-  req:["No counter to protect","Safe after restores and device swaps","Highest fee per spend"]},
- {n:"Hybrid: P-521 + SHRINCS",c:"var(--green)",tag:"Both must verify. Safe if either holds.",k:114,s:679,
-  req:["Everything SHRINCS stateful needs, plus a curve key","Still protected if either scheme is broken","Signatures jump to 5,908 B when state is unsure"]}
+ {n:"secp521r1 (P-521)",c:"var(--amber)",tag:"A larger elliptic curve. A classical hedge, not post-quantum protection.",k:66,s:131,
+  req:["No signing state to manage","Same habits as today's keys","Long-term safety rests on one curve holding up; a quantum computer large enough breaks it"]},
+ {n:"SHRINCS, stateful",c:"var(--blue)",tag:"Hash-based, designed for post-quantum resistance. Smallest when you track a counter correctly.",k:48,s:548,smax:4615,
+  req:["Persist the counter advance before computing a signature; never sign concurrently (BIP 363 L3015-3016)","One active signer per key: never clone, back up or restore the counter (L3012-3014)","If correct state is unavailable, sign only on the stateless path (L3023)","Fee bumps and failed rounds use up signatures; plan for running out","Size depends on tree shape: unbalanced grows with use, balanced is constant"]},
+ {n:"SHRINCS, stateless",c:"var(--red)",tag:"Hash-based, designed for post-quantum resistance. No counter, biggest signatures.",k:48,s:5777,
+  req:["Signing doesn't depend on the old counter, so a restore can't cause counter reuse","Restoring still needs the original spending policy: SHRINCS tree parameters and any co-signers, not just the seed","Highest fee per spend"]},
+ {n:"Hybrid: P-521 + SHRINCS on one branch",c:"var(--green)",tag:"Both signatures must verify on the same branch, so breaking one scheme alone is not enough.",k:114,s:679,smax:131+4615,
+  req:["Everything SHRINCS stateful needs, plus a curve key","Protects the output only if no other branch is elliptic-curve-only","Signature part becomes 5,908 B (131 + 5,777) when state is unsure and SHRINCS signs statelessly"]}
+];
+const tx=[
+ {n:"Taproot key path (secp256k1)",src:"Estimate, issue #1",lo:154},
+ {n:"Waystone P-521",src:"Estimate, issue #1",lo:189},
+ {n:"SHRINCS stateful",src:"Estimate, issue #1",lo:289,hi:1306},
+ {n:"SHRINCS stateless",src:"Estimate, issue #1",lo:1597},
+ {n:"SHRINCS stateful, counter 0, 1 in / 2 out (tx2)",src:'Measured on SHRINCSnet, <a href="https://mempool.shrincsnet.com/tx/00fa0a1691174b7dbb15e40042c8bc12270534eb7ed71e2dce74a3036a5fae0b">00fa0a16…ae0b</a>',lo:298},
+ {n:"SHRINCS stateless, 1 in / 1 out (tx3)",src:'Measured on SHRINCSnet, <a href="https://mempool.shrincsnet.com/tx/fec0d42da5f69aee246a4bac078e202170853ecb197556c6eaeb3816f9c9bf86">fec0d42d…bf86</a>',lo:1562}
 ];
 const fmt=n=>Math.round(n).toLocaleString();
+let base=P521;
+const x=n=>(n/base).toFixed(1)+"×";
 function draw(){
-  const r=Math.max(0,parseFloat($("rate").value)||0),inp=Math.max(1,parseInt($("inp").value)||1),add=$("k1").checked?96:0;
-  const rows=opts.map(o=>{const b=(o.k+o.s+add)*inp;return{...o,b,vb:b/4,fee:b/4*r}});
-  const max=Math.max(...rows.map(x=>x.b));
+  const add=$("k1").checked?96:0;
+  base=P521+add;
+  const rows=opts.map(o=>{const lo=o.k+o.s+add,hi=o.smax?o.k+o.smax+add:lo;return{...o,lo,hi}});
+  const max=Math.max(...rows.map(r=>r.hi));
   $("opts").innerHTML=rows.map(o=>`<div class="opt" style="border-left-color:${o.c}">
-   <div><h2>${o.n}</h2><p class="tag">${o.tag}</p><ul class="req">${o.req.map(x=>`<li>${x}</li>`).join("")}</ul></div>
-   <div><div class="track"><div class="fill" style="width:${Math.max(2,o.b/max*100)}%;background:${o.c}"></div></div>
-   <div class="nums"><span><b>${fmt(o.b)}</b> bytes</span><span><b>${fmt(o.vb)}</b> vB</span><span><b>${fmt(o.fee)}</b> sats</span></div></div></div>`).join("");
+   <div><h3>${o.n}</h3><p class="tag">${o.tag}</p><ul class="req">${o.req.map(r=>`<li>${r}</li>`).join("")}</ul></div>
+   <div><div class="track" role="img" aria-label="${fmt(o.lo)}${o.hi>o.lo?" to "+fmt(o.hi):""} bytes"><div class="fill" style="width:${Math.max(1,o.lo/max*100)}%;background:${o.c}"></div>${o.hi>o.lo?`<div class="range" style="left:${o.lo/max*100}%;width:${(o.hi-o.lo)/max*100}%;background:${o.c}"></div>`:""}</div>
+   <div class="nums"><span><b>${fmt(o.lo)}${o.hi>o.lo?"–"+fmt(o.hi):""}</b> bytes (key + signature)</span><span><b>${x(o.lo)}${o.hi>o.lo?"–"+x(o.hi):""}</b> P-521's ${base} B</span></div></div></div>`).join("");
+  const r=Math.max(0,parseFloat($("rate").value)||0);
+  $("txrows").innerHTML=tx.map(t=>`<tr><td>${t.n}</td><td>${t.src}</td><td class="n">${fmt(t.lo)}${t.hi?"–"+fmt(t.hi):""}</td><td class="n">${fmt(t.lo*r)}${t.hi?"–"+fmt(t.hi*r):""}</td></tr>`).join("");
 }
-document.querySelector("form").addEventListener("input",draw);
+document.querySelectorAll("form").forEach(f=>f.addEventListener("input",draw));
 draw();
 }
 </script>
