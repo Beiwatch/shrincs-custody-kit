@@ -15,7 +15,7 @@ checklist that maps each control to the spec lines and the kit scenario that tes
 Plain Python 3, standard library only. Nothing to install.
 
 ```sh
-python3 -I run_all.py           # all seven scenarios, about 10 seconds
+python3 -I run_all.py           # all eight scenarios, about 10 seconds
 python3 -I run_all.py --quick   # skip the real forgery search in scenario 1
 ```
 
@@ -44,7 +44,7 @@ The full output is written to `results.json`. Temporary state files are created 
     wallet code itself is not executed.
 - **Results are for the stated commits only.** Later versions may differ.
 
-## The seven scenarios
+## The eight scenarios
 
 | # | Scenario | What goes wrong in a naive signer | What passes |
 |---|---|---|---|
@@ -55,6 +55,7 @@ The full output is written to `results.json`. Temporary state files are created 
 | 5 | **A high-volume signer reaches the end of its budget.** | A 64-bit counter that wraps at the largest tree size goes back to a key it has already used. | Record "exhausted" before using the last counter, then sign only on the stateless path. |
 | 6 | **Race in `bdk-dev`'s file state store** between `reserve` (which takes a lock) and `mark_exhausted` (which doesn't, and shares the same temp file). | The emergency "stop stateful signing" mark can be silently undone. After a state rollback, that lets one-time keys keep being reused. | A known issue, already on file; see below. |
 | 7 | **The key runs out during a failover.** The primary uses every stateful leaf and records "exhausted" before its last signature, then fails over to a standby. | A standby that is behind signs again on leaves the primary already used, one for each signature it is behind. If exhaustion is stored as a separate flag that doesn't reach the standby, the last leaf is signed twice. | The exhausted state is replicated synchronously before any further signing. Storing exhaustion as "counter past the end" means the mark always travels with the counter, except at the 64-bit limit. |
+| 8 | **Cross-key state overwrite without `key_id` binding.** Two distinct keys (`K_A`, `K_B`) store or replicate bare counters with no key identifier. | A misrouted sync or swapped file with a lower counter rolls `K_A` back and silently reuses leaves. A higher or exhausted counter skips leaves or exhausts `K_B` early with no reuse alert; a monotonic-only merge (`max`) blocks rollback but still skips or exhausts `K_B`. | Bind every persisted and synced record to its `key_id` and reject mismatched or untagged records; if a key's own file on disk was swapped, refuse the stateful path. |
 
 ## Results
 
@@ -84,6 +85,9 @@ Run on the code in this repository.
 | S7: counter replicated but the separate "exhausted" flag lost | 1 leaf (the last) reused |
 | S7: exhaustion stored as "counter past the end", flag-loss case | 0 reused: the mark is the counter itself |
 | S7: balanced depth 64 with a 64-bit counter stored as "past the end" | the counter wraps to 0 on the primary itself, so leaf 0 is reused even with synchronous replication; a separate flag is needed there |
+| S8: bare counter, `K_B` (`ctr=1`) overwrites `K_A` (`ctr=5`) | 4 leaves reused (counters 1-4; sample leaf per-try odds 2^-36.7) |
+| S8: bare or monotonic-only counter, `K_A` (`ctr=5` or exhausted) overwrites `K_B` (`ctr=1`) | 0 reused, 4 leaves silently skipped (or premature stateless fallback when `K_A` is exhausted) |
+| S8: key-bound `{key_id, ctr}` store (mismatched sync, untagged record, or swapped file on disk) | all cross-key/untagged syncs rejected; swapped file refused (`stateless-refused`); 0 reused, 0 skipped |
 
 Stateful signature budgets go fast at custody volumes. At 10,000 signatures a day, a
 2^16-leaf tree lasts about 6.6 days and a 2^20-leaf tree about 105 days. The stateless
@@ -128,7 +132,7 @@ What `bdk-dev` does well, from reading the code at the same commit:
 | `shrincs_model.py` | Structural model of the stateful path, plus exact forgery-odds counting |
 | `signers.py` | Model signers (naive and spec-following) with state saved to disk |
 | `common.py` | Shared helpers |
-| `s1_backup_restore.py` … `s7_failover_exhaustion.py` | The seven scenarios; each lists its attack, pass condition and spec lines in its header |
+| `s1_backup_restore.py` … `s8_cross_key_state_overwrite.py` | The eight scenarios; each lists its attack, pass condition and spec lines in its header |
 | `run_all.py` | Runs everything and writes `results.json` |
 | `CHECKLIST.md` | Custody readiness checklist: 15 yes/no controls with spec lines, kit scenarios and review records |
 
