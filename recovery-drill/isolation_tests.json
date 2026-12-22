@@ -1,0 +1,36 @@
+{
+ "run": "re-run of the isolation tests against the drill's clean/ folder; each must refuse before any key or backup file is read",
+ "results": [
+  {
+   "test": "vendor_dir = the old signer folder",
+   "exit_code": 1,
+   "output": "REFUSED: vendor_dir must be the vendored reference code folder",
+   "refused_before_key_use": true
+  },
+  {
+   "test": "vendor_dir = vendor/../state-guard-real/keys",
+   "exit_code": 1,
+   "output": "REFUSED: vendor_dir must be the vendored reference code folder",
+   "refused_before_key_use": true
+  },
+  {
+   "test": "vendor_dir = the whole project folder",
+   "exit_code": 1,
+   "output": "REFUSED: vendor_dir must be the vendored reference code folder",
+   "refused_before_key_use": true
+  },
+  {
+   "test": "dest_key_dir = the old keys folder",
+   "exit_code": 1,
+   "output": "REFUSED: dest_key_dir must be inside clean/",
+   "refused_before_key_use": true
+  },
+  {
+   "test": "symlink in clean/ to the old keys folder",
+   "exit_code": 1,
+   "output": "REFUSED: symlink leading outside: clean/sneaky",
+   "refused_before_key_use": true
+  }
+ ],
+ "all_refused": true
+}

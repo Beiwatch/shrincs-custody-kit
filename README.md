@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | **Proposed** (not active on Bitcoin) | [SHRINCS](https://github.com/SHRINCS/bips/blob/0e04c857ad30c1fd26f7875e1981f64cf35f0c91/bip-0363.md) is BIP 363, a **draft** signature scheme designed for post-quantum resistance (Status: Draft, L11). It specifies the scheme, not its activation. Waystone, which would let Bitcoin outputs use it, is an unactivated draft proposal. |
-| **Tested here** | Counter-handling custody scenarios on a simulation model of the SHRINCS stateful path (`s1`-`s8`). [State Guard](state-guard/), a prototype that refuses the stateful path when state is doubtful, in simulation and then [on the real SHRINCS reference signer](state-guard-real/), including three confirmed spends on SHRINCSnet, a test network. |
-| **Still unverified before real funds** | Byte-compatibility of the simulation model with the spec (it isn't). Published SHRINCS test vectors (not run). The pinned wallet implementations (read, not built or run). Any deployment of replicated counters or split counter ranges (modeled scenarios only). Restoring a wallet from its documented backup and spending from it. An audit. Activation on Bitcoin. |
+| **Tested here** | Counter-handling custody scenarios on a simulation model of the SHRINCS stateful path (`s1`-`s8`). [State Guard](state-guard/), a prototype that refuses the stateful path when state is doubtful, in simulation and then [on the real SHRINCS reference signer](state-guard-real/), including three confirmed spends on SHRINCSnet, a test network. A [recovery drill](recovery-drill/): a wallet rebuilt from its documented backup alone and spent statelessly without its old counter (confirmed). |
+| **Still unverified before real funds** | Byte-compatibility of the simulation model with the spec (it isn't). Published SHRINCS test vectors (not run). The pinned wallet implementations (read, not built or run). Any deployment of replicated counters or split counter ranges (modeled scenarios only). Recovery of a multi-key (2-of-3) wallet from backups. An audit. Activation on Bitcoin. |
 
 See [Evidence](#evidence) for what each result rests on, and
 [How it works, and its limits](#how-it-works-and-its-limits).
@@ -142,8 +142,9 @@ test network (not Bitcoin mainnet, test coins only). Python 3.9.6.
 | Spend | tx1 [`9c39171c…e0fb`](https://mempool.shrincsnet.com/tx/9c39171cfe192f8e065fd884c14919219773a39df3a707c22acc4fc0bc83e0fb), stateful, counter 0, 1 in / 1 out | as above | `b3f02cbb`, `real_signer.py` | Confirmed, block 6575. 255 vB (weight 1,017) |
 | Spend | tx2 [`00fa0a16…ae0b`](https://mempool.shrincsnet.com/tx/00fa0a1691174b7dbb15e40042c8bc12270534eb7ed71e2dce74a3036a5fae0b), stateful through State Guard, counter 0, 1 in / 2 out | as above | `b3f02cbb`, `guard_real.py` | Confirmed, block 6852. 298 vB (weight 1,189); 548 B signature |
 | Spend | tx3 [`fec0d42d…bf86`](https://mempool.shrincsnet.com/tx/fec0d42da5f69aee246a4bac078e202170853ecb197556c6eaeb3816f9c9bf86), stateless after failover, 1 in / 1 out | as above | `b3f02cbb`, `guard_real.py` | Confirmed, block 6855. 1,562 vB (weight 6,246); 5,777 B signature |
+| Spend | [Recovery drill](recovery-drill/) [`64adc307…828f`](https://mempool.shrincsnet.com/tx/64adc3076cd5d35d00abec096984e450179438250f255da27a2a47d4498f828f): wallet rebuilt from backup (seed + policy) in an isolated folder, both outputs spent statelessly, no counter, 2 in / 1 out | as above | `b3f02cbb`, `recovery-drill/restore.py` | Confirmed, block 7748. 3,070 vB (weight 12,278); 2 × 5,777 B signatures |
 
-All three spends use a two-leaf P2MR tree, because SHRINCSnet treats a single-leaf tree of
+All four spends use a two-leaf P2MR tree, because SHRINCSnet treats a single-leaf tree of
 this leaf version as anyone-can-spend. That, an explicit hash-type byte and the output
 count explain the difference from the single-leaf estimates on the
 [Waystone page](index.html): see its whole-transaction section.

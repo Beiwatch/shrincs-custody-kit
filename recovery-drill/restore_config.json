@@ -1,0 +1,6 @@
+{
+ "vendor_dir": "vendor/bitcoin-dev/test/functional",
+ "dest_key_dir": "keys",
+ "explorer": "https://mempool.shrincsnet.com/api",
+ "fee_rate_sat_vb": 3
+}

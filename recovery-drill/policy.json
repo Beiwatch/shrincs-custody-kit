@@ -1,0 +1,64 @@
+{
+ "WARNING": "Test wallet, SHRINCSnet signet only.",
+ "network": {
+  "name": "SHRINCSnet (custom signet)",
+  "bech32_hrp": "tb",
+  "signetchallenge": "512103e315631984f5d5cbe7e95fe0cf05e9807e90a951c63fa4c01935e59286fb612551ae",
+  "output_type": "P2MR (BIP 360), witness version 2"
+ },
+ "shrincs": {
+  "keygen": "shrincs_keygen(seed48, sf_structure) from the reference code below",
+  "sf_structure": {
+   "bytes": [
+    0,
+    16
+   ],
+   "shape": "UXMSS (unbalanced, shape byte 0)",
+   "depth": 16,
+   "stateful_budget": 17
+  },
+  "stateless_budget": "2^40 signatures (SLH-DSA-based stateless path)",
+  "signing_context": "empty (b\"\")",
+  "expected_pubkey": "e85ac7fc174389f2102c8a8056b4c8e9340b1f7910a3b4599d98e212c37d402ba4c69885e419fd747c23ae91d74f9719"
+ },
+ "p2mr_tree": {
+  "construction": "p2mr_construct([pqc, burn]) of the reference code: two leaves, BIP 341 TapLeaf/TapBranch tagged hashes, no internal key",
+  "why_two_leaves": "a tree of ONE leaf of version 0xc2 is anyone-can-spend on SHRINCSnet (doc/p2mr-pqc.md L62-64)",
+  "leaves": [
+   {
+    "name": "pqc",
+    "leaf_version": "0xc2",
+    "script": "PUSH(0x01 || SHRINCS pubkey, 49 bytes) OP_CHECKSIG",
+    "script_hex": "3101e85ac7fc174389f2102c8a8056b4c8e9340b1f7910a3b4599d98e212c37d402ba4c69885e419fd747c23ae91d74f9719ac",
+    "key_type_byte": "0x01 (SHRINCS only)"
+   },
+   {
+    "name": "burn",
+    "leaf_version": "0xc2",
+    "script": "OP_RETURN PUSH(\"unspendable\")",
+    "script_hex": "6a0b756e7370656e6461626c65",
+    "note": "never satisfiable; exists only to make the tree two leaves"
+   }
+  ],
+  "merkle_root": "91644fc32c440bb7889807810a46c33e814466596fee205db2e3393aa9e2a076"
+ },
+ "spend_rules": {
+  "sighash": "BIP 342 signature message, key_version = 0x01 (the key type)",
+  "hash_type": "0x01 SIGHASH_ALL, always appended (mandatory, not 0x00)",
+  "witness": "[signature || hash_type, pqc leaf script, control block]",
+  "stateful_path_after_restore": "FORBIDDEN (bip-XXXX.md L2988, L2998): sign statelessly (state_ctr = None)"
+ },
+ "expected": {
+  "address": "tb1zj9jylsevgs9m0zycq7qs53kr86q5gejedlhzqhdjuvun420z5pmqhvytqv",
+  "scriptPubKey": "522091644fc32c440bb7889807810a46c33e814466596fee205db2e3393aa9e2a076"
+ },
+ "reference_code": {
+  "repo": "shrincsnet/bitcoin-dev",
+  "branch": "hashcover",
+  "commit": "b3f02cbb89d73cabfd69ca3e81c2c145d735eb79",
+  "files_sha256": {
+   "test_framework/crypto/shrincs.py": "cee6316a5e5e1cfdc5349ef0c6a32ba7419b50f1764320e1adc58ef60f33914f",
+   "test_framework/p2mr.py": "d9f4d0a440b3918f0a9642567e9065cc1d3fa657adc87f78e471d2af6c6a94f2"
+  }
+ }
+}
