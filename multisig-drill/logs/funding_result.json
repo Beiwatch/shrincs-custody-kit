@@ -1,0 +1,42 @@
+{
+ "txid": "9846585f85ebee22c9aeaf3c4827613953975fe8790c82ccad8b6c233876dfd1",
+ "weight": 6762,
+ "vsize": 1691,
+ "fee_sats": 5073,
+ "input": {
+  "txid": "64adc3076cd5d35d00abec096984e450179438250f255da27a2a47d4498f828f",
+  "vout": 0,
+  "value": 9984104
+ },
+ "outputs": [
+  {
+   "vout": 0,
+   "value": 1000000,
+   "to": "2-of-3",
+   "for_pair": "AB"
+  },
+  {
+   "vout": 1,
+   "value": 1000000,
+   "to": "2-of-3",
+   "for_pair": "AC"
+  },
+  {
+   "vout": 2,
+   "value": 1000000,
+   "to": "2-of-3",
+   "for_pair": "BC"
+  },
+  {
+   "vout": 3,
+   "value": 6979031,
+   "to": "change",
+   "address": "tb1zs09ray2f8grr6qy03kmdd3cyeu8s55a5ce06clfvxp7l8ltetqsqylkw9v"
+  }
+ ],
+ "signature": {
+  "bytes": 5777,
+  "stateless": true,
+  "verified": true
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "checks": {
+  "the two policy.json copies are byte-identical": {
+   "ok": true,
+   "detail": "f517745542ac9269054b7927d219c97c98df01375374e70ef2d90fb3830d7106"
+  },
+  "seed is 48 bytes": {
+   "ok": true
+  },
+  "reference code test_framework/crypto/shrincs.py matches the policy's hash": {
+   "ok": true
+  },
+  "reference code test_framework/p2mr.py matches the policy's hash": {
+   "ok": true
+  },
+  "reference code test_framework/script.py matches the policy's hash": {
+   "ok": true
+  },
+  "re-derived key matches exactly one signer in the policy": {
+   "ok": true,
+   "detail": [
+    "B"
+   ]
+  },
+  "the two backups are two different signers": {
+   "ok": true,
+   "detail": [
+    "A",
+    "B"
+   ]
+  },
+  "policy leaf order is AB, AC, BC": {
+   "ok": true
+  },
+  "leaf AB script rebuilt byte for byte": {
+   "ok": true
+  },
+  "leaf AC script rebuilt byte for byte": {
+   "ok": true
+  },
+  "leaf BC script rebuilt byte for byte": {
+   "ok": true
+  },
+  "all three leaves are version 0xc2": {
+   "ok": true
+  },
+  "Merkle root matches": {
+   "ok": true
+  },
+  "leaf AB depth matches": {
+   "ok": true
+  },
+  "leaf AC depth matches": {
+   "ok": true
+  },
+  "leaf BC depth matches": {
+   "ok": true
+  },
+  "address matches exactly": {
+   "ok": true,
+   "detail": "tb1zq2hw9sy8r5ztwm0qll9av3l8rcqpetg5tz3k5mjpdu9dgr88pgeqkpusmw"
+  },
+  "scriptPubKey matches": {
+   "ok": true,
+   "detail": "522002aee2c0871d04b76de0ffcbd647e71e001cad1458a36a6e416f0ad40ce70a32"
+  },
+  "funding transaction is confirmed": {
+   "ok": true,
+   "detail": 7995
+  },
+  "explorer: funding output 0 scriptPubKey matches the rebuilt policy": {
+   "ok": true
+  },
+  "explorer: funding output 1 scriptPubKey matches the rebuilt policy": {
+   "ok": true
+  },
+  "explorer: funding output 2 scriptPubKey matches the rebuilt policy": {
+   "ok": true
+  },
+  "this pair's output 0 is unspent": {
+   "ok": true,
+   "detail": 1000000
+  },
+  "signer A signature is stateless (5777 bytes, indicator 0xff)": {
+   "ok": true
+  },
+  "signer A signature verifies with the reference verifier": {
+   "ok": true
+  },
+  "signer A signature does not verify for another message": {
+   "ok": true
+  },
+  "signer A signature does not verify under the third signer's key": {
+   "ok": true
+  },
+  "signer B signature is stateless (5777 bytes, indicator 0xff)": {
+   "ok": true
+  },
+  "signer B signature verifies with the reference verifier": {
+   "ok": true
+  },
+  "signer B signature does not verify for another message": {
+   "ok": true
+  },
+  "signer B signature does not verify under the third signer's key": {
+   "ok": true
+  },
+  "final vsize equals the size the fee was computed for": {
+   "ok": true
+  }
+ },
+ "pair": "AB",
+ "third_signer_absent": "C",
+ "address": "tb1zq2hw9sy8r5ztwm0qll9av3l8rcqpetg5tz3k5mjpdu9dgr88pgeqkpusmw",
+ "scriptPubKey": "522002aee2c0871d04b76de0ffcbd647e71e001cad1458a36a6e416f0ad40ce70a32",
+ "input": {
+  "txid": "9846585f85ebee22c9aeaf3c4827613953975fe8790c82ccad8b6c233876dfd1",
+  "vout": 0,
+  "value": 1000000,
+  "block": 7995
+ },
+ "dest_address": "tb1zjylg0al5kxr5p9tunp7vexfsxa9x3hx67tys93ths5uuxvgt4ejqm3hkcc",
+ "txid": "ac7b400892db8d3c096a2e2a7d35b8acc1587af639e5722c19c87000e45817e6",
+ "weight": 12078,
+ "vsize": 3020,
+ "fee_sats": 9060,
+ "fee_rate": 3.0,
+ "output_sats": 990940,
+ "hex_file": "pairAB.clean.hex",
+ "leaf": "AB",
+ "control_block_bytes": 33,
+ "signature_sizes": [
+  5777,
+  5777
+ ],
+ "counters_used": null
+}

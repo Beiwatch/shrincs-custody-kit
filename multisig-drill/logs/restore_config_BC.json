@@ -1,0 +1,12 @@
+{
+ "vendor_dir": "../../vendor/bitcoin-dev/test/functional",
+ "dest_key_dir": "keys",
+ "backup_dirs": [
+  "backups/B",
+  "backups/C"
+ ],
+ "explorer": "https://mempool.shrincsnet.com/api",
+ "funding_txid": "9846585f85ebee22c9aeaf3c4827613953975fe8790c82ccad8b6c233876dfd1",
+ "funding_vout": 2,
+ "fee_rate_sat_vb": 3
+}

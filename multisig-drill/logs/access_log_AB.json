@@ -1,0 +1,1598 @@
+[
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/hashlib.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/hashlib.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/json/__pycache__/__init__.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/json/__init__.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "os.listdir",
+  "path": "<python stdlib>/json",
+  "mode": "list",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/json/__pycache__/decoder.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/json/decoder.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/re.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/re.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/enum.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/enum.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/types.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/types.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/sre_compile.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/sre_compile.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/sre_parse.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/sre_parse.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/sre_constants.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/sre_constants.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/functools.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/functools.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/collections/__pycache__/__init__.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/collections/__init__.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/heapq.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/heapq.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/keyword.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/keyword.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/operator.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/operator.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/reprlib.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/reprlib.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/copyreg.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/copyreg.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/json/__pycache__/scanner.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/json/scanner.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/json/__pycache__/encoder.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/json/encoder.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/ssl.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/ssl.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/socket.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/socket.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/selectors.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/selectors.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "os.listdir",
+  "path": "<python stdlib>/collections",
+  "mode": "list",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/collections/__pycache__/abc.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/collections/abc.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/base64.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/base64.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/struct.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/struct.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/warnings.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/warnings.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/urllib/__pycache__/__init__.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/urllib/__init__.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "os.listdir",
+  "path": "<python stdlib>/urllib",
+  "mode": "list",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/urllib/__pycache__/request.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/urllib/request.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/bisect.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/bisect.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/__pycache__/__init__.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/__init__.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/http/__pycache__/__init__.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/http/__init__.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "os.listdir",
+  "path": "<python stdlib>/http",
+  "mode": "list",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/http/__pycache__/client.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/http/client.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "os.listdir",
+  "path": "<python stdlib>/email",
+  "mode": "list",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/__pycache__/parser.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/parser.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/__pycache__/feedparser.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/feedparser.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/__pycache__/errors.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/errors.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/__pycache__/_policybase.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/_policybase.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/__pycache__/header.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/header.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/__pycache__/quoprimime.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/quoprimime.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/string.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/string.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/__pycache__/base64mime.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/base64mime.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/__pycache__/charset.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/charset.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/__pycache__/encoders.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/encoders.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/quopri.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/quopri.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/__pycache__/utils.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/utils.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/random.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/random.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<system random device>/urandom",
+  "mode": "None",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/datetime.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/datetime.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/urllib/__pycache__/parse.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/urllib/parse.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/__pycache__/_parseaddr.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/_parseaddr.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/calendar.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/calendar.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/locale.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/locale.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/__pycache__/message.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/message.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/uu.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/uu.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/__pycache__/_encoded_words.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/_encoded_words.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/__pycache__/iterators.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/email/iterators.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/tempfile.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/tempfile.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/shutil.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/shutil.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/fnmatch.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/fnmatch.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/bz2.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/bz2.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/_compression.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/_compression.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/threading.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/threading.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/_weakrefset.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/_weakrefset.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/lzma.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/lzma.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/weakref.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/weakref.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/contextlib.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/contextlib.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/urllib/__pycache__/error.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/urllib/error.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/urllib/__pycache__/response.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/urllib/response.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "restore/restore_config.json",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "os.scandir",
+  "path": "restore",
+  "mode": "list",
+  "verdict": "ok"
+ },
+ {
+  "event": "os.scandir",
+  "path": "restore/backups",
+  "mode": "list",
+  "verdict": "ok"
+ },
+ {
+  "event": "os.scandir",
+  "path": "restore/backups/A",
+  "mode": "list",
+  "verdict": "ok"
+ },
+ {
+  "event": "os.scandir",
+  "path": "restore/backups/B",
+  "mode": "list",
+  "verdict": "ok"
+ },
+ {
+  "event": "os.scandir",
+  "path": "vendor",
+  "mode": "list",
+  "verdict": "ok"
+ },
+ {
+  "event": "os.scandir",
+  "path": "vendor/test_framework",
+  "mode": "list",
+  "verdict": "ok"
+ },
+ {
+  "event": "os.scandir",
+  "path": "vendor/test_framework/crypto",
+  "mode": "list",
+  "verdict": "ok"
+ },
+ {
+  "event": "os.listdir",
+  "path": "restore/backups/A",
+  "mode": "list",
+  "verdict": "ok"
+ },
+ {
+  "event": "os.listdir",
+  "path": "restore/backups/B",
+  "mode": "list",
+  "verdict": "ok"
+ },
+ {
+  "event": "os.listdir",
+  "path": "vendor",
+  "mode": "list",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/__pycache__/__init__.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/__init__.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "os.listdir",
+  "path": "vendor/test_framework",
+  "mode": "list",
+  "verdict": "ok"
+ },
+ {
+  "event": "os.listdir",
+  "path": "vendor/test_framework/crypto",
+  "mode": "list",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/crypto/__pycache__/shrincs.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/crypto/shrincs.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/dataclasses.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/dataclasses.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/copy.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/copy.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/inspect.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/inspect.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/ast.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/ast.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/dis.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/dis.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/opcode.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/opcode.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/importlib/__pycache__/__init__.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/importlib/__init__.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "os.listdir",
+  "path": "<python stdlib>/importlib",
+  "mode": "list",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/importlib/__pycache__/machinery.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/importlib/machinery.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/linecache.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/linecache.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/tokenize.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/tokenize.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/token.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/token.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/typing.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/typing.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/__pycache__/p2mr.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/p2mr.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/crypto/__pycache__/p521.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/crypto/p521.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/unittest/__pycache__/__init__.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/unittest/__init__.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "os.listdir",
+  "path": "<python stdlib>/unittest",
+  "mode": "list",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/unittest/__pycache__/result.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/unittest/result.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/traceback.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/traceback.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/unittest/__pycache__/util.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/unittest/util.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/unittest/__pycache__/case.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/unittest/case.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/difflib.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/difflib.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/pprint.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/pprint.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/unittest/__pycache__/suite.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/unittest/suite.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/unittest/__pycache__/loader.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/unittest/loader.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/unittest/__pycache__/main.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/unittest/main.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/argparse.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/argparse.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/gettext.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/gettext.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/unittest/__pycache__/runner.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/unittest/runner.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/unittest/__pycache__/signals.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/unittest/signals.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/signal.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/signal.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/__pycache__/key.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/key.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/csv.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/csv.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/hmac.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/hmac.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/crypto/__pycache__/secp256k1.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/crypto/secp256k1.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/__pycache__/util.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/util.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/decimal.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/decimal.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/numbers.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/numbers.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/subprocess.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/subprocess.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/logging/__pycache__/__init__.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/logging/__init__.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/pathlib.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/pathlib.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/ntpath.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/ntpath.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/platform.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/platform.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/shlex.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/shlex.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/__pycache__/descriptors.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/descriptors.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/__pycache__/script.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/script.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/__pycache__/messages.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/messages.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/crypto/__pycache__/siphash.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/crypto/siphash.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/crypto/__pycache__/ripemd160.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/crypto/ripemd160.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/__pycache__/segwit_addr.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/segwit_addr.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "restore/backups/A/policy.json",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "restore/backups/A/seed.secret",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "restore/backups/B/policy.json",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "restore/backups/B/seed.secret",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/crypto/shrincs.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/p2mr.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "vendor/test_framework/script.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/encodings/__pycache__/idna.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/encodings/idna.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/__pycache__/stringprep.cpython-39.pyc",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "<python stdlib>/stringprep.py",
+  "mode": "r",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "restore/keys/dest-throwaway.json",
+  "mode": "None",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "restore/pairAB.clean.hex",
+  "mode": "w",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "restore/restore_result.json",
+  "mode": "w",
+  "verdict": "ok"
+ },
+ {
+  "event": "open",
+  "path": "restore/access_log.json",
+  "mode": "w",
+  "verdict": "ok"
+ }
+]

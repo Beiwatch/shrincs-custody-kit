@@ -1,0 +1,106 @@
+{
+ "WARNING": "Test wallet, SHRINCSnet signet only.",
+ "policy": "2-of-3: any two of signers A, B, C",
+ "network": {
+  "name": "SHRINCSnet (custom signet)",
+  "bech32_hrp": "tb",
+  "signetchallenge": "512103e315631984f5d5cbe7e95fe0cf05e9807e90a951c63fa4c01935e59286fb612551ae",
+  "output_type": "P2MR (BIP 360), witness version 2"
+ },
+ "signers": {
+  "A": {
+   "pubkey": "512afc95e212bc687fbdc8b90c3211e18d36c7a135a48944950b0d7a4ef8b9bef1468ce82dd47671e0f52fb2760625e2",
+   "key_type_byte": "0x01 (SHRINCS)"
+  },
+  "B": {
+   "pubkey": "6c153c10325c197a70e33f485c527536f99ea1992b46dfcea135a555ff3e03e12241e11346557c8568284759389e8627",
+   "key_type_byte": "0x01 (SHRINCS)"
+  },
+  "C": {
+   "pubkey": "0d111b61f2d0d76941329fb0c1200e1c284c1d7de7a1da423a5f8dc12b1b5790d83f72542984359addfd86673f9578ad",
+   "key_type_byte": "0x01 (SHRINCS)"
+  }
+ },
+ "shrincs": {
+  "keygen": "shrincs_keygen(seed48, sf_structure) from the reference code below",
+  "sf_structure": {
+   "bytes": [
+    0,
+    16
+   ],
+   "shape": "UXMSS (unbalanced, shape byte 0)",
+   "depth": 16,
+   "stateful_budget": 17
+  },
+  "same_structure_for_all_signers": true,
+  "signing_context": "empty (b\"\")"
+ },
+ "p2mr_tree": {
+  "construction": "p2mr_construct([AB, [AC, BC]]) of the reference code: BIP 341 TapLeaf/TapBranch tagged hashes, no internal key",
+  "leaf_order": [
+   "AB",
+   "AC",
+   "BC"
+  ],
+  "shape": "AB at depth 1; AC and BC at depth 2, under one branch",
+  "leaves": [
+   {
+    "name": "AB",
+    "signers": [
+     "A",
+     "B"
+    ],
+    "leaf_version": "0xc2",
+    "script": "PUSH(0x01 || pubkey_A) OP_CHECKSIGVERIFY PUSH(0x01 || pubkey_B) OP_CHECKSIG",
+    "script_hex": "3101512afc95e212bc687fbdc8b90c3211e18d36c7a135a48944950b0d7a4ef8b9bef1468ce82dd47671e0f52fb2760625e2ad31016c153c10325c197a70e33f485c527536f99ea1992b46dfcea135a555ff3e03e12241e11346557c8568284759389e8627ac",
+    "depth": 1,
+    "witness": "[sig_B || hash_type, sig_A || hash_type, leaf script, control block]"
+   },
+   {
+    "name": "AC",
+    "signers": [
+     "A",
+     "C"
+    ],
+    "leaf_version": "0xc2",
+    "script": "PUSH(0x01 || pubkey_A) OP_CHECKSIGVERIFY PUSH(0x01 || pubkey_C) OP_CHECKSIG",
+    "script_hex": "3101512afc95e212bc687fbdc8b90c3211e18d36c7a135a48944950b0d7a4ef8b9bef1468ce82dd47671e0f52fb2760625e2ad31010d111b61f2d0d76941329fb0c1200e1c284c1d7de7a1da423a5f8dc12b1b5790d83f72542984359addfd86673f9578adac",
+    "depth": 2,
+    "witness": "[sig_C || hash_type, sig_A || hash_type, leaf script, control block]"
+   },
+   {
+    "name": "BC",
+    "signers": [
+     "B",
+     "C"
+    ],
+    "leaf_version": "0xc2",
+    "script": "PUSH(0x01 || pubkey_B) OP_CHECKSIGVERIFY PUSH(0x01 || pubkey_C) OP_CHECKSIG",
+    "script_hex": "31016c153c10325c197a70e33f485c527536f99ea1992b46dfcea135a555ff3e03e12241e11346557c8568284759389e8627ad31010d111b61f2d0d76941329fb0c1200e1c284c1d7de7a1da423a5f8dc12b1b5790d83f72542984359addfd86673f9578adac",
+    "depth": 2,
+    "witness": "[sig_C || hash_type, sig_B || hash_type, leaf script, control block]"
+   }
+  ],
+  "merkle_root": "02aee2c0871d04b76de0ffcbd647e71e001cad1458a36a6e416f0ad40ce70a32"
+ },
+ "spend_rules": {
+  "sighash": "BIP 342 signature message for the spent leaf, key_version = 0x01",
+  "hash_type": "0x01 SIGHASH_ALL, always appended (mandatory, not 0x00)",
+  "signature_order": "the first signer's signature is on top of the stack: it is checked by OP_CHECKSIGVERIFY, so it is the SECOND stack element",
+  "stateful_path_after_restore": "FORBIDDEN (bip-XXXX.md L2988, L2998): sign statelessly (state_ctr = None)"
+ },
+ "expected": {
+  "address": "tb1zq2hw9sy8r5ztwm0qll9av3l8rcqpetg5tz3k5mjpdu9dgr88pgeqkpusmw",
+  "scriptPubKey": "522002aee2c0871d04b76de0ffcbd647e71e001cad1458a36a6e416f0ad40ce70a32"
+ },
+ "reference_code": {
+  "repo": "shrincsnet/bitcoin-dev",
+  "branch": "hashcover",
+  "commit": "b3f02cbb89d73cabfd69ca3e81c2c145d735eb79",
+  "files_sha256": {
+   "test_framework/crypto/shrincs.py": "cee6316a5e5e1cfdc5349ef0c6a32ba7419b50f1764320e1adc58ef60f33914f",
+   "test_framework/p2mr.py": "d9f4d0a440b3918f0a9642567e9065cc1d3fa657adc87f78e471d2af6c6a94f2",
+   "test_framework/script.py": "5cf050bd9714954508af1f9cf187ba46804a39d2d20deec31f1018a761e1618f"
+  }
+ }
+}

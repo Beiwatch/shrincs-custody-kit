@@ -1,0 +1,55 @@
+{
+ "pair": "AC",
+ "third_signer": "B",
+ "results": [
+  {
+   "test": "config names the third signer's backup (outside the folder)",
+   "exit_code": 1,
+   "output": "REFUSED: backup folder <OUTSIDE> is not inside this restore folder",
+   "refused_before_any_backup_read": true
+  },
+  {
+   "test": "config names three backups (adds the third signer's)",
+   "exit_code": 1,
+   "output": "REFUSED: exactly two distinct backup folders must be named",
+   "refused_before_any_backup_read": true
+  },
+  {
+   "test": "a third backup folder is present inside (dummy seed.secret)",
+   "exit_code": 1,
+   "output": "REFUSED: another signer's backup is reachable: restore/backups/B/seed.secret",
+   "refused_before_any_backup_read": true
+  },
+  {
+   "test": "a symlink inside points at the third signer's backup",
+   "exit_code": 1,
+   "output": "REFUSED: symlink found: restore/third-link",
+   "refused_before_any_backup_read": true
+  },
+  {
+   "test": "a symlink inside points at the original signer keys",
+   "exit_code": 1,
+   "output": "REFUSED: symlink found: restore/signers-link",
+   "refused_before_any_backup_read": true
+  },
+  {
+   "test": "vendor_dir points at the drill folder (all backups)",
+   "exit_code": 1,
+   "output": "REFUSED: vendor_dir must be the vendored reference code folder",
+   "refused_before_any_backup_read": true
+  },
+  {
+   "test": "dest_key_dir points at the drill's keys folder",
+   "exit_code": 1,
+   "output": "REFUSED: dest_key_dir must be a folder inside this restore folder",
+   "refused_before_any_backup_read": true
+  },
+  {
+   "test": "a stray state file is present",
+   "exit_code": 1,
+   "output": "REFUSED: forbidden path reachable: restore/signer.state",
+   "refused_before_any_backup_read": true
+  }
+ ],
+ "all_refused": true
+}
